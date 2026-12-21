@@ -1,0 +1,1885 @@
+{
+  "schemaVersion": 1,
+  "id": "b2-pack-1",
+  "title": "Urząd Miejski · Pakiet B2 #1",
+  "level": "B2",
+  "description": "7 рабочих смен по ключевым ловушкам польской грамматики уровня B2: степени сравнения, вид глагола, мужско-личный род, числительные, причастия, безличные формы и управление.",
+  "days": [
+    {
+      "day": 1,
+      "code": "DZIEŃ 01",
+      "title": "Stopniowanie przymiotników i przysłówków",
+      "subtitle": "Степени сравнения прилагательных и наречий",
+      "section": "§ 1",
+      "rules": [
+        {
+          "id": "1.1",
+          "title": "Синтетическая степень сравнения",
+          "formula": "прилаг. + -szy / -ejszy (БЕЗ bardziej)",
+          "wrong": "bardziej częste, bardziej wysokie",
+          "correct": "częstsze, łagodniejsze, wyższe, cieplejsze",
+          "trap": "Не калькируйте русское «более тёплый / более частый» через bardziej."
+        },
+        {
+          "id": "1.2",
+          "title": "Нерегулярные формы сравнения",
+          "formula": "корень меняется целиком",
+          "wrong": "bardziej zły, bardziej dużo, bardziej źle",
+          "correct": "zły → gorszy / gorzej; dużo → więcej; dobry → lepszy",
+          "trap": "zły и dużo никогда не образуют сравнение через bardziej."
+        },
+        {
+          "id": "1.3",
+          "title": "Прилагательное (jaki?) vs Наречие (jak?)",
+          "formula": "сущ. + прилаг. (-sze) | глагол / jest + наречие (-ej)",
+          "wrong": "Dni są cieplej; w hali jest cieplejsze",
+          "correct": "Dni są cieplejsze; w hali jest cieplej; wcześniejsze złożenie",
+          "trap": "В безличной конструкции jest + ... всегда нужно наречие (cieplej), а с существительным — прилагательное (cieplejsze)."
+        }
+      ],
+      "documents": [
+        {
+          "id": "d1-01",
+          "refNumber": "WKS/2026/01-A",
+          "category": "Raport",
+          "title": "Raport o zmianach klimatycznych w mieście",
+          "sender": "Wydział Klimatu i Środowiska",
+          "date": "2026-03-02",
+          "paragraphs": [
+            [
+              { "type": "text", "text": "Z raportu miejskiego wynika, że w ostatnich latach anomalie pogodowe są " },
+              {
+                "type": "token",
+                "id": "t1",
+                "shown": "bardziej częste",
+                "correct": "częstsze",
+                "options": ["bardziej częste", "częstsze", "częściej", "najczęściej"],
+                "ruleId": "1.1",
+                "explanation": "Нарушен § 1.1: прилагательное częsty образует синтетическую форму częstsze, без bardziej."
+              },
+              { "type": "text", "text": " niż dekadę temu. Zimy stały się wyraźnie " },
+              {
+                "type": "token",
+                "id": "t2",
+                "shown": "bardziej łagodne",
+                "correct": "łagodniejsze",
+                "options": ["bardziej łagodne", "łagodniejsze", "łagodniej", "najłagodniejsze"],
+                "ruleId": "1.1",
+                "explanation": "Нарушен § 1.1: от łagodny образуем синтетическую форму łagodniejsze, без bardziej."
+              },
+              { "type": "text", "text": ", a średnie temperatury w lipcu są coraz " },
+              {
+                "type": "token",
+                "id": "t3",
+                "shown": "wyższe",
+                "correct": "wyższe",
+                "options": ["wyższe", "wyżej", "bardziej wysokie"],
+                "ruleId": "1.1",
+                "explanation": "Нарушен § 1.1: с существительным temperatury верно wyższe."
+              },
+              { "type": "text", "text": "." }
+            ]
+          ]
+        },
+        {
+          "id": "d1-02",
+          "refNumber": "SK/2026/01-B",
+          "category": "Skarga",
+          "title": "Skarga na stan nawierzchni ulicy Polnej",
+          "sender": "Mieszkańcy osiedla Polna",
+          "date": "2026-03-03",
+          "paragraphs": [
+            [
+              { "type": "text", "text": "Informujemy, że stan nawierzchni na ulicy Polnej jest w tym roku znacznie " },
+              {
+                "type": "token",
+                "id": "t1",
+                "shown": "bardziej zły",
+                "correct": "gorszy",
+                "options": ["bardziej zły", "gorszy", "gorzej", "najgorszy"],
+                "ruleId": "1.2",
+                "explanation": "Нарушен § 1.2: zły имеет супплетивную форму сравнения gorszy."
+              },
+              { "type": "text", "text": " niż po poprzedniej zimie. Z powodu licznych dziur kierowcy zużywają " },
+              {
+                "type": "token",
+                "id": "t2",
+                "shown": "bardziej dużo",
+                "correct": "więcej",
+                "options": ["bardziej dużo", "więcej", "większe", "najwięcej"],
+                "ruleId": "1.2",
+                "explanation": "Нарушен § 1.2: сравнительная степень от dużo — tylko więcej."
+              },
+              { "type": "text", "text": " czasu na dojazd do centrum. Prosimy o " },
+              {
+                "type": "token",
+                "id": "t3",
+                "shown": "szybszą",
+                "correct": "szybszą",
+                "options": ["szybszą", "bardziej szybką", "szybciej"],
+                "ruleId": "1.1",
+                "explanation": "Нарушен § 1.1: с существительным reakcję верно szybszą."
+              },
+              { "type": "text", "text": " reakcję zarządu dróg." }
+            ]
+          ]
+        },
+        {
+          "id": "d1-03",
+          "refNumber": "WOM/2026/01-C",
+          "category": "Ogłoszenie",
+          "title": "Zmiana godzin pracy w okresie letnim",
+          "sender": "Wydział Obsługi Mieszkańców",
+          "date": "2026-03-04",
+          "paragraphs": [
+            [
+              { "type": "text", "text": "W związku ze zmianą godzin pracy urzędu prosimy interesantów o " },
+              {
+                "type": "token",
+                "id": "t1",
+                "shown": "wcześniej",
+                "correct": "wcześniejsze",
+                "options": ["wcześniej", "wcześniejsze", "bardziej wczesne"],
+                "ruleId": "1.3",
+                "explanation": "Нарушен § 1.3: к отглагольному существительному zgłaszanie нужно прилагательное wcześniejsze."
+              },
+              { "type": "text", "text": " zgłaszanie spraw w poniedziałki. Od maja w hali głównej jest już znacznie " },
+              {
+                "type": "token",
+                "id": "t2",
+                "shown": "cieplejsze",
+                "correct": "cieplej",
+                "options": ["cieplejsze", "cieplej", "bardziej ciepło"],
+                "ruleId": "1.3",
+                "explanation": "Нарушен § 1.3: в безличной конструкции w hali jest... требуется наречие cieplej."
+              },
+              { "type": "text", "text": ", dlatego klimatyzacja działa od godziny 8:00. Szczegółowy harmonogram znajduje się na tablicy ogłoszeń." }
+            ]
+          ]
+        },
+        {
+          "id": "d1-04",
+          "refNumber": "SM/2026/01-D",
+          "category": "Wniosek",
+          "title": "Wniosek o dofinansowanie termomodernizacji",
+          "sender": "Spółdzielnia Mieszkaniowa „Słońce”",
+          "date": "2026-03-05",
+          "paragraphs": [
+            [
+              { "type": "text", "text": "Zwracamy się z wnioskiem o dofinansowanie termomodernizacji budynku, ponieważ opłaty za ogrzewanie są co roku " },
+              {
+                "type": "token",
+                "id": "t1",
+                "shown": "bardziej wysokie",
+                "correct": "wyższe",
+                "options": ["bardziej wysokie", "wyższe", "wyżej", "najwyższe"],
+                "ruleId": "1.1",
+                "explanation": "Нарушен § 1.1: высокий -> wyższe, без bardziej."
+              },
+              { "type": "text", "text": ". Po wymianie okien mieszkania na parterze będą znacznie " },
+              {
+                "type": "token",
+                "id": "t2",
+                "shown": "cieplej",
+                "correct": "cieplejsze",
+                "options": ["cieplej", "cieplejsze", "bardziej ciepłe"],
+                "ruleId": "1.3",
+                "explanation": "Нарушен § 1.3: подлежащее mieszkania (jakie?) требует прилагательного cieplejsze."
+              },
+              { "type": "text", "text": ". Obecne rozwiązanie przynosi niestety " },
+              {
+                "type": "token",
+                "id": "t3",
+                "shown": "gorsze",
+                "correct": "gorsze",
+                "options": ["gorsze", "gorzej", "bardziej złe"],
+                "ruleId": "1.2",
+                "explanation": "Нарушен § 1.2: с существительным rezultaty верно gorsze."
+              },
+              { "type": "text", "text": " rezultaty niż zakładano." }
+            ]
+          ]
+        },
+        {
+          "id": "d1-05",
+          "refNumber": "BKM/2026/01-E",
+          "category": "Pismo urzędowe",
+          "title": "Informacja o letnim rozkładzie jazdy",
+          "sender": "Biuro Komunikacji Miejskiej",
+          "date": "2026-03-06",
+          "paragraphs": [
+            [
+              { "type": "text", "text": "W okresie letnim dni są " },
+              {
+                "type": "token",
+                "id": "t1",
+                "shown": "cieplejsze",
+                "correct": "cieplejsze",
+                "options": ["cieplejsze", "cieplej", "bardziej ciepłe"],
+                "ruleId": "1.3",
+                "explanation": "Нарушен § 1.3: с существительным dni верно прилагательное cieplejsze."
+              },
+              { "type": "text", "text": ", a kursy autobusów na linii 14 odbywają się " },
+              {
+                "type": "token",
+                "id": "t2",
+                "shown": "częściej",
+                "correct": "częściej",
+                "options": ["częściej", "częstsze", "bardziej często"],
+                "ruleId": "1.3",
+                "explanation": "Нарушен § 1.3: при глаголе odbywają się (jak?) верно наречие częściej."
+              },
+              { "type": "text", "text": ". Dzięki zmianie rozkładu pasażerowie mają " },
+              {
+                "type": "token",
+                "id": "t3",
+                "shown": "więcej",
+                "correct": "więcej",
+                "options": ["więcej", "bardziej dużo", "większe"],
+                "ruleId": "1.2",
+                "explanation": "Нарушен § 1.2: правильная сравнительная форма от dużo — więcej."
+              },
+              { "type": "text", "text": " miejsca w godzinach szczytu. Prosimy o zapoznanie się z nowym rozkładem na przystankach." }
+            ]
+          ]
+        },
+        {
+          "id": "d1-06",
+          "refNumber": "KJU/2026/01-F",
+          "category": "Protokół",
+          "title": "Protokół z kontroli jakości obsługi",
+          "sender": "Komisja ds. Jakości Usług",
+          "date": "2026-03-07",
+          "paragraphs": [
+            [
+              { "type": "text", "text": "Komisja stwierdziła, że obsługa w okienku numer 3 działa obecnie " },
+              {
+                "type": "token",
+                "id": "t1",
+                "shown": "bardziej źle",
+                "correct": "gorzej",
+                "options": ["bardziej źle", "gorzej", "gorszy", "najgorzej"],
+                "ruleId": "1.2",
+                "explanation": "Нарушен § 1.2: наречие źle в сравнительной степени даёт gorzej."
+              },
+              { "type": "text", "text": " niż w pierwszym kwartale. Wnioskodawcy oczekują, że decyzje będą wydawane " },
+              {
+                "type": "token",
+                "id": "t2",
+                "shown": "wcześniejsze",
+                "correct": "wcześniej",
+                "options": ["wcześniejsze", "wcześniej", "bardziej wcześnie"],
+                "ruleId": "1.3",
+                "explanation": "Нарушен § 1.3: при глаголе będą wydawane (kiedy/jak?) нужно наречие wcześniej."
+              },
+              { "type": "text", "text": ". Zalecono wprowadzenie " },
+              {
+                "type": "token",
+                "id": "t3",
+                "shown": "prostszego",
+                "correct": "prostszego",
+                "options": ["prostszego", "bardziej prostego", "prościej"],
+                "ruleId": "1.1",
+                "explanation": "Нарушен § 1.1: с существительным formularza верно prostszego."
+              },
+              { "type": "text", "text": " formularza zgłoszeniowego." }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "day": 2,
+      "code": "DZIEŃ 02",
+      "title": "Aspekt i czasy (przeszły / przyszły)",
+      "subtitle": "Вид глагола и выбор времени по маркерам",
+      "section": "§ 2",
+      "rules": [
+        {
+          "id": "2.1",
+          "title": "Маркеры процесса и повторяемости → Несовершенный вид",
+          "formula": "przez kilka minionych miesięcy / przez cały czas trwania / podczas poprzednich edycji → niedokonany",
+          "wrong": "Przez kilka miesięcy skatalogowali zbiory",
+          "correct": "Przez kilka miesięcy katalogowali zbiory",
+          "trap": "Предлог przez + отрезок времени описывает процесс — нужен несовершенный вид!"
+        },
+        {
+          "id": "2.2",
+          "title": "Точечная дата в прошлом → Совершенный вид",
+          "formula": "w 1941 roku / wczoraj + завершённый факт → czas przeszły dokonany",
+          "wrong": "W 1941 roku kamienica ulegała uszkodzeniu",
+          "correct": "W 1941 roku kamienica uległa uszkodzeniu",
+          "trap": "Конкретный год + однократный результат требуют совершенного вида."
+        },
+        {
+          "id": "2.3",
+          "title": "Маркеры будущего → Czas przyszły",
+          "formula": "już niedługo / wkrótce → czas przyszły (otworzy / będzie udzielał)",
+          "wrong": "Już niedługo urząd otworzył filię",
+          "correct": "Już niedługo urząd otworzy filię",
+          "trap": "Не путайте форму простого будущего (otworzy, opublikuje) с прошедшим (otworzył, opublikował)."
+        }
+      ],
+      "documents": [
+        {
+          "id": "d2-01",
+          "refNumber": "WK/2026/02-A",
+          "category": "Ogłoszenie",
+          "title": "Otwarcie nowej filii biblioteki dzielnicowej",
+          "sender": "Wydział Kultury",
+          "date": "2026-03-09",
+          "paragraphs": [
+            [
+              { "type": "text", "text": "Informujemy mieszkańców, że już niedługo miasto " },
+              {
+                "type": "token",
+                "id": "t1",
+                "shown": "otworzyło",
+                "correct": "otworzy",
+                "options": ["otworzyło", "otworzy", "otwierało"],
+                "ruleId": "2.3",
+                "explanation": "Нарушен § 2.3: маркер już niedługo требует будущего времени — otworzy."
+              },
+              { "type": "text", "text": " nową bibliotekę dzielnicową. Przez kilka minionych miesięcy pracownicy " },
+              {
+                "type": "token",
+                "id": "t2",
+                "shown": "skatalogowali",
+                "correct": "katalogowali",
+                "options": ["skatalogowali", "katalogowali", "skatalogują"],
+                "ruleId": "2.1",
+                "explanation": "Нарушен § 2.1: длительный процесс (przez kilka minionych miesięcy) требует несовершенного вида — katalogowali."
+              },
+              { "type": "text", "text": " zbiory z dawnego archiwum. Podczas poprzednich edycji festiwalu spotkania " },
+              {
+                "type": "token",
+                "id": "t3",
+                "shown": "odbywały się",
+                "correct": "odbywały się",
+                "options": ["odbywały się", "odbyły się", "odbędą się"],
+                "ruleId": "2.1",
+                "explanation": "Нарушен § 2.1: повторяемость (podczas poprzednich edycji) передаётся формой odbywały się."
+              },
+              { "type": "text", "text": " w ratuszu." }
+            ]
+          ]
+        },
+        {
+          "id": "d2-02",
+          "refNumber": "MKZ/2026/02-B",
+          "category": "Raport",
+          "title": "Raport konserwatorski kamienicy przy ul. Długiej",
+          "sender": "Miejski Konserwator Zabytków",
+          "date": "2026-03-10",
+          "paragraphs": [
+            [
+              { "type": "text", "text": "Zabytkowa kamienica przy ulicy Długiej powstała pod koniec XIX wieku, jednak w 1941 roku " },
+              {
+                "type": "token",
+                "id": "t1",
+                "shown": "ulegała",
+                "correct": "uległa",
+                "options": ["ulegała", "uległa", "ulegnie"],
+                "ruleId": "2.2",
+                "explanation": "Нарушен § 2.2: точечная дата w 1941 roku и однократный факт требуют совершенного вида — uległa."
+              },
+              { "type": "text", "text": " poważnemu uszkodzeniu w wyniku pożaru. Przez cały czas trwania remontu inspektorzy dokładnie " },
+              {
+                "type": "token",
+                "id": "t2",
+                "shown": "sprawdzili",
+                "correct": "sprawdzali",
+                "options": ["sprawdzili", "sprawdzali", "sprawdzą"],
+                "ruleId": "2.1",
+                "explanation": "Нарушен § 2.1: маркер przez cały czas trwania wymaga nieсовершенного вида — sprawdzali."
+              },
+              { "type": "text", "text": " stan stropów. Obecnie obiekt jest gotowy do odbioru technicznego." }
+            ]
+          ]
+        },
+        {
+          "id": "d2-03",
+          "refNumber": "BPM/2026/02-C",
+          "category": "Pismo urzędowe",
+          "title": "Harmonogram budżetu obywatelskiego",
+          "sender": "Biuro Promocji Miasta",
+          "date": "2026-03-11",
+          "paragraphs": [
+            [
+              { "type": "text", "text": "Podczas poprzednich edycji budżetu obywatelskiego mieszkańcy najchętniej " },
+              {
+                "type": "token",
+                "id": "t1",
+                "shown": "zagłosowali",
+                "correct": "głosowali",
+                "options": ["zagłosowali", "głosowali", "zagłosują"],
+                "ruleId": "2.1",
+                "explanation": "Нарушен § 2.1: повторяющееся действие (podczas poprzednich edycji) — несовершенный вид głosowali."
+              },
+              { "type": "text", "text": " na projekty zielone. Już niedługo komisja " },
+              {
+                "type": "token",
+                "id": "t2",
+                "shown": "opublikowała",
+                "correct": "opublikuje",
+                "options": ["opublikowała", "opublikuje", "publikowała"],
+                "ruleId": "2.3",
+                "explanation": "Нарушен § 2.3: маркер już niedługo требует будущего времени — opublikuje."
+              },
+              { "type": "text", "text": " ostateczną listę zadań na ten rok. W ubiegłym tygodniu rada " },
+              {
+                "type": "token",
+                "id": "t3",
+                "shown": "zatwierdziła",
+                "correct": "zatwierdziła",
+                "options": ["zatwierdziła", "zatwierdzała", "zatwierdzi"],
+                "ruleId": "2.2",
+                "explanation": "Нарушен § 2.2: завершённое действие на прошлой неделе — zatwierdziła."
+              },
+              { "type": "text", "text": " regulamin głosowania." }
+            ]
+          ]
+        },
+        {
+          "id": "d2-04",
+          "refNumber": "WI/2026/02-D",
+          "category": "Protokół",
+          "title": "Protokół z inwestycji nadbrzeżnej",
+          "sender": "Wydział Inwestycji",
+          "date": "2026-03-12",
+          "paragraphs": [
+            [
+              { "type": "text", "text": "Przez kilka minionych miesięcy wykonawca " },
+              {
+                "type": "token",
+                "id": "t1",
+                "shown": "zbudował",
+                "correct": "budował",
+                "options": ["zbudował", "budował", "zbuduje"],
+                "ruleId": "2.1",
+                "explanation": "Нарушен § 2.1: отрезок przez kilka minionych miesięcy описывает процесс — budował."
+              },
+              { "type": "text", "text": " ścieżkę rowerową wzdłuż rzeki. Historyczne mapy potwierdzają, że w 1941 roku wiosenna powódź " },
+              {
+                "type": "token",
+                "id": "t2",
+                "shown": "zalewała",
+                "correct": "zalała",
+                "options": ["zalewała", "zalała", "zaleje"],
+                "ruleId": "2.2",
+                "explanation": "Нарушен § 2.2: конкретная дата w 1941 roku и результат — совершенный вид zalała."
+              },
+              { "type": "text", "text": " cały ten odcinek nabrzeża. Z tego powodu zaprojektowano nowe umocnienia brzegowe." }
+            ]
+          ]
+        },
+        {
+          "id": "d2-05",
+          "refNumber": "WE/2026/02-E",
+          "category": "Ogłoszenie",
+          "title": "Zasady rekrutacji do przedszkoli miejskich",
+          "sender": "Wydział Edukacji",
+          "date": "2026-03-13",
+          "paragraphs": [
+            [
+              { "type": "text", "text": "Już niedługo na stronie urzędu " },
+              {
+                "type": "token",
+                "id": "t1",
+                "shown": "pojawi się",
+                "correct": "pojawi się",
+                "options": ["pojawi się", "pojawił się", "pojawiał się"],
+                "ruleId": "2.3",
+                "explanation": "Нарушен § 2.3: с маркером już niedługo верно будущее время pojawi się."
+              },
+              { "type": "text", "text": " harmonogram rekrutacji do przedszkoli. Przez cały czas trwania naboru punkt konsultacyjny " },
+              {
+                "type": "token",
+                "id": "t2",
+                "shown": "będzie udzielał",
+                "correct": "będzie udzielał",
+                "options": ["będzie udzielał", "udzielił", "udzielał"],
+                "ruleId": "2.1",
+                "explanation": "Нарушен § 2.1: длительность в будущем (przez cały czas trwania) — będzie udzielał."
+              },
+              { "type": "text", "text": " informacji telefonicznie. Podczas poprzednich edycji rodzice najczęściej " },
+              {
+                "type": "token",
+                "id": "t3",
+                "shown": "korzystali",
+                "correct": "korzystali",
+                "options": ["korzystali", "skorzystali", "skorzystają"],
+                "ruleId": "2.1",
+                "explanation": "Нарушен § 2.1: повторяемость (podczas poprzednich edycji) — korzystali."
+              },
+              { "type": "text", "text": " z systemu elektronicznego." }
+            ]
+          ]
+        },
+        {
+          "id": "d2-06",
+          "refNumber": "USC/2026/02-F",
+          "category": "Raport",
+          "title": "Raport po awarii systemu rejestracji",
+          "sender": "Urząd Stanu Cywilnego",
+          "date": "2026-03-14",
+          "paragraphs": [
+            [
+              { "type": "text", "text": "Przez cały czas trwania awarii systemu pracownicy ręcznie " },
+              {
+                "type": "token",
+                "id": "t1",
+                "shown": "przyjęli",
+                "correct": "przyjmowali",
+                "options": ["przyjęli", "przyjmowali", "przyjmą"],
+                "ruleId": "2.1",
+                "explanation": "Нарушен § 2.1: процесс podczas/przez cały czas trwania wymaga несовершенного вида — przyjmowali."
+              },
+              { "type": "text", "text": " wnioski o wydanie odpisów. Wczoraj informatycy " },
+              {
+                "type": "token",
+                "id": "t2",
+                "shown": "usunęli",
+                "correct": "usunęli",
+                "options": ["usunęli", "usuwali", "usuną"],
+                "ruleId": "2.2",
+                "explanation": "Нарушен § 2.2: завершённый факт wczoraj — usunęli."
+              },
+              { "type": "text", "text": " usterkę serwera. Już niedługo system " },
+              {
+                "type": "token",
+                "id": "t3",
+                "shown": "powrócił",
+                "correct": "powróci",
+                "options": ["powrócił", "powróci", "powracał"],
+                "ruleId": "2.3",
+                "explanation": "Нарушен § 2.3: маркер już niedługo требует будущего времени — powróci."
+              },
+              { "type": "text", "text": " do pełnej wydajności." }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "day": 3,
+      "code": "DZIEŃ 03",
+      "title": "Odmiana i rodzaj męskoosobowy",
+      "subtitle": "Дательный падеж мн. ч., м.-л. род, управление",
+      "section": "§ 3",
+      "rules": [
+        {
+          "id": "3.1",
+          "title": "Дательный падеж мн. ч. (Celownik l. mn.)",
+          "formula": "существительные ВСЕГДА на -om; прилаг./местоим. на -ym / -im",
+          "wrong": "tymi rodzinam; bezdomnym zwierzętam",
+          "correct": "tym rodzinom; bezdomnym zwierzętom",
+          "trap": "В польском Celownik l. mn. НИКОГДА нет окончания -am (в отличие от русского «семьям»)."
+        },
+        {
+          "id": "3.2",
+          "title": "Мужско-личный род (Rodzaj męskoosobowy)",
+          "formula": "прилаг. (-i/-y) + сущ. (-owie/-y/-i) + глагол (-li)",
+          "wrong": "Główne bohatery; miejscy urzędniki",
+          "correct": "Główni bohaterowie; miejscy urzędnicy",
+          "trap": "Следите за смягчениями и чередованиями согласных: n→ni, k→cy, r→rzy."
+        },
+        {
+          "id": "3.3",
+          "title": "Управление czekać na + B., ktokolwiek, беглые гласные",
+          "formula": "czekać na kogo? (B.=D. для м.-л.) | kto→kim + -kolwiek | osioł→osła",
+          "wrong": "czekać na właściciele; z ktokolwiekem; rzeźba osioła",
+          "correct": "czekać na właścicieli; z kimkolwiek; rzeźba osła",
+          "trap": "У ktokolwiek склоняется первая часть (kogo-/komu-/kim-), а -kolwiek не меняется!"
+        }
+      ],
+      "documents": [
+        {
+          "id": "d3-01",
+          "refNumber": "SMJ/2026/03-A",
+          "category": "Ogłoszenie",
+          "title": "Akcja adopcyjna w schronisku miejskim",
+          "sender": "Schronisko Miejskie",
+          "date": "2026-03-16",
+          "paragraphs": [
+            [
+              { "type": "text", "text": "Schronisko miejskie zapewnia opiekę weterynaryjną bezdomnym " },
+              {
+                "type": "token",
+                "id": "t1",
+                "shown": "zwierzętam",
+                "correct": "zwierzętom",
+                "options": ["zwierzętam", "zwierzętom", "zwierzętami"],
+                "ruleId": "3.1",
+                "explanation": "Нарушен § 3.1: в Celownik l. mn. существительные всегда оканчиваются на -om — zwierzętom."
+              },
+              { "type": "text", "text": " z terenu całej gminy. Obecnie kilkadziesiąt psów wciąż czeka na nowych " },
+              {
+                "type": "token",
+                "id": "t2",
+                "shown": "właściciele",
+                "correct": "właścicieli",
+                "options": ["właściciele", "właścicieli", "właścicielom"],
+                "ruleId": "3.3",
+                "explanation": "Нарушен § 3.3: глагол czekać na требует Biernik (для м.-л. рода совпадает с Dopełniacz) — właścicieli."
+              },
+              { "type": "text", "text": ". Dziękujemy " },
+              {
+                "type": "token",
+                "id": "t3",
+                "shown": "tym",
+                "correct": "tym",
+                "options": ["tym", "tymi", "tych"],
+                "ruleId": "3.1",
+                "explanation": "Нарушен § 3.1: в Celownik l. mn. верно местоимение tym (tym wolontariuszom)."
+              },
+              { "type": "text", "text": " wolontariuszom, którzy wspierają akcję adopcyjną." }
+            ]
+          ]
+        },
+        {
+          "id": "d3-02",
+          "refNumber": "CPR/2026/03-B",
+          "category": "Wniosek",
+          "title": "Przyznanie dopłat dla rodzin wielodzietnych",
+          "sender": "Centrum Pomocy Rodzinie",
+          "date": "2026-03-17",
+          "paragraphs": [
+            [
+              { "type": "text", "text": "W ramach miejskiego programu wsparcia przyznano dopłaty " },
+              {
+                "type": "token",
+                "id": "t1",
+                "shown": "tymi",
+                "correct": "tym",
+                "options": ["tymi", "tym", "tych"],
+                "ruleId": "3.1",
+                "explanation": "Нарушен § 3.1: Celownik l. mn. от ten — tym (tymi это Narzędnik)."
+              },
+              { "type": "text", "text": " wielodzietnym " },
+              {
+                "type": "token",
+                "id": "t2",
+                "shown": "rodzinam",
+                "correct": "rodzinom",
+                "options": ["rodzinam", "rodzinom", "rodzinami"],
+                "ruleId": "3.1",
+                "explanation": "Нарушен § 3.1: в Celownik l. mn. всегда окончание -om — rodzinom."
+              },
+              { "type": "text", "text": ", które złożyły wniosek przed końcem marca. Urząd nie przekazuje danych osobowych wnioskodawców " },
+              {
+                "type": "token",
+                "id": "t3",
+                "shown": "komukolwiek",
+                "correct": "komukolwiek",
+                "options": ["komukolwiek", "ktokolwiekowi", "kogokolwiek"],
+                "ruleId": "3.3",
+                "explanation": "Нарушен § 3.3: przekazywać komu? — верно komukolwiek."
+              },
+              { "type": "text", "text": " spoza upoważnionej komisji." }
+            ]
+          ]
+        },
+        {
+          "id": "d3-03",
+          "refNumber": "WKD/2026/03-C",
+          "category": "Raport",
+          "title": "Raport z przygotowań do dni miasta",
+          "sender": "Wydział Kultury i Dziedzictwa",
+          "date": "2026-03-18",
+          "paragraphs": [
+            [
+              { "type": "text", "text": "W przedstawieniu historycznym na rynku " },
+              {
+                "type": "token",
+                "id": "t1",
+                "shown": "Główne bohatery",
+                "correct": "Główni bohaterowie",
+                "options": ["Główne bohatery", "Główni bohaterowie", "Głównych bohaterów"],
+                "ruleId": "3.2",
+                "explanation": "Нарушен § 3.2: мужско-личный род в Именительном падеже мн. ч. — Główni bohaterowie."
+              },
+              { "type": "text", "text": " zaprezentują losy założycieli miasta. W parku miejskim odnowiono także bajkową rzeźbę " },
+              {
+                "type": "token",
+                "id": "t2",
+                "shown": "osioła",
+                "correct": "osła",
+                "options": ["osioła", "osła", "osłu"],
+                "ruleId": "3.3",
+                "explanation": "Нарушен § 3.3: в слове osioł беглая гласная wyпадает при склонении — osła."
+              },
+              { "type": "text", "text": ", która od lat przyciąga najmłodszych mieszkańców. Uroczyste otwarcie zaplanowano na sobotę." }
+            ]
+          ]
+        },
+        {
+          "id": "d3-04",
+          "refNumber": "IOD/2026/03-D",
+          "category": "Pismo urzędowe",
+          "title": "Wytyczne dotyczące poufności akt",
+          "sender": "Inspektorat Ochrony Danych",
+          "date": "2026-03-19",
+          "paragraphs": [
+            [
+              { "type": "text", "text": "Pracownik urzędu nie ma prawa omawiać treści poufnych akt z " },
+              {
+                "type": "token",
+                "id": "t1",
+                "shown": "ktokolwiekem",
+                "correct": "kimkolwiek",
+                "options": ["ktokolwiekem", "kimkolwiek", "kogokolwiek"],
+                "ruleId": "3.3",
+                "explanation": "Нарушен § 3.3: у ktokolwiek склоняется основа kto→kim, а -kolwiek не меняется — z kimkolwiek."
+              },
+              { "type": "text", "text": " nieuprawnionym. Komisja wciąż czeka na " },
+              {
+                "type": "token",
+                "id": "t2",
+                "shown": "przedstawiciele",
+                "correct": "przedstawicieli",
+                "options": ["przedstawiciele", "przedstawicieli", "przedstawicielom"],
+                "ruleId": "3.3",
+                "explanation": "Нарушен § 3.3: czekać na + Biernik (м.-л. род) — przedstawicieli."
+              },
+              { "type": "text", "text": " firmy audytorskiej. " },
+              {
+                "type": "token",
+                "id": "t3",
+                "shown": "Wszyscy inspektorzy",
+                "correct": "Wszyscy inspektorzy",
+                "options": ["Wszyscy inspektorzy", "Wszystkie inspektory", "Wszystkich inspektorów"],
+                "ruleId": "3.2",
+                "explanation": "Нарушен § 3.2: с глаголом podpisali верно Wszyscy inspektorzy."
+              },
+              { "type": "text", "text": " podpisali już stosowne oświadczenia." }
+            ]
+          ]
+        },
+        {
+          "id": "d3-05",
+          "refNumber": "WGK/2026/03-E",
+          "category": "Protokół",
+          "title": "Modernizacja targowiska miejskiego",
+          "sender": "Wydział Gospodarki Komunalnej",
+          "date": "2026-03-20",
+          "paragraphs": [
+            [
+              {
+                "type": "token",
+                "id": "t1",
+                "shown": "Nowi radni",
+                "correct": "Nowi radni",
+                "options": ["Nowi radni", "Nowe radne", "Nowych radnych"],
+                "ruleId": "3.2",
+                "explanation": "Нарушен § 3.2: мужско-личный род при глаголе zapoznali się — Nowi radni."
+              },
+              { "type": "text", "text": " zapoznali się z planem modernizacji targowiska miejskiego. Miasto udzieliło ulgi czynszowej " },
+              {
+                "type": "token",
+                "id": "t2",
+                "shown": "lokalnym kupcom",
+                "correct": "lokalnym kupcom",
+                "options": ["lokalnym kupcom", "lokalnym kupcam", "lokalnymi kupcami"],
+                "ruleId": "3.1",
+                "explanation": "Нарушен § 3.1: Celownik l. mn. — lokalnym kupcom."
+              },
+              { "type": "text", "text": " poszkodowanym podczas remontu. Urząd czeka jeszcze na " },
+              {
+                "type": "token",
+                "id": "t3",
+                "shown": "właścicieli",
+                "correct": "właścicieli",
+                "options": ["właścicieli", "właściciele", "właścicielom"],
+                "ruleId": "3.3",
+                "explanation": "Нарушен § 3.3: czekać na + Biernik — właścicieli."
+              },
+              { "type": "text", "text": " sąsiednich działek w celu podpisania zgody." }
+            ]
+          ]
+        },
+        {
+          "id": "d3-06",
+          "refNumber": "SK/2026/03-F",
+          "category": "Skarga",
+          "title": "Skarga na brak odpowiedzi w sprawie oświetlenia",
+          "sender": "Mieszkaniec ul. Lipowej",
+          "date": "2026-03-21",
+          "paragraphs": [
+            [
+              { "type": "text", "text": "Od dwóch tygodni " },
+              {
+                "type": "token",
+                "id": "t1",
+                "shown": "miejscy urzędniki",
+                "correct": "miejscy urzędnicy",
+                "options": ["miejscy urzędniki", "miejscy urzędnicy", "miejskie urzędniki"],
+                "ruleId": "3.2",
+                "explanation": "Нарушен § 3.2: в мужско-личном роде k чередуется с c — miejscy urzędnicy."
+              },
+              { "type": "text", "text": " nie odpowiedzieli na moje pismo w sprawie oświetlenia podwórka. Nie mogłem też skontaktować się telefonicznie z " },
+              {
+                "type": "token",
+                "id": "t2",
+                "shown": "ktokolwiek",
+                "correct": "kimkolwiek",
+                "options": ["ktokolwiek", "kimkolwiek", "komukolwiek"],
+                "ruleId": "3.3",
+                "explanation": "Нарушен § 3.3: предлог z wymaga Narzędnik — z kimkolwiek."
+              },
+              { "type": "text", "text": " z działu technicznego. Proszę o pilne wyjaśnienie tej sytuacji." }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "day": 4,
+      "code": "DZIEŃ 04",
+      "title": "Liczebniki i rzeczowniki",
+      "subtitle": "Согласование числительных с глаголом и падежи",
+      "section": "§ 4",
+      "rules": [
+        {
+          "id": "4.1",
+          "title": "Согласование числительных 2–4 (м.-л. род)",
+          "formula": "trzej synowie odbyli (И.п. + -li) ИЛИ trzech synów odbyło (Р.п. + -ło)",
+          "wrong": "trzech synów odbyli; trzej synowie odbyło",
+          "correct": "trzej synowie odbyli; trzech synów odbyło",
+          "trap": "После формы на -ech/-óch (dwóch, trzech) глагол ВСЕГДА в ед. ч. ср. рода (-ło)!"
+        },
+        {
+          "id": "4.2",
+          "title": "Числительные 5+ с глаголом",
+          "formula": "pięciu / sześciu / dziesięciu + Р.п. + глагол ед. ч. ср. р. (-ło)",
+          "wrong": "Pięciu mieszkańców poparli projekt",
+          "correct": "Pięciu mieszkańców poparło projekt",
+          "trap": "Не переносите русское мн. ч. («пять жителей поддержали») — в польском строго ср. род (poparło, złożyło)."
+        },
+        {
+          "id": "4.3",
+          "title": "Косвенные падежи числительных (dwa, tysiąc)",
+          "formula": "Celownik: dwu / dwóm rodzinom | Narzędnik: z tysiącem + Р.п.",
+          "wrong": "pomoc dwóch rodzinom; z tysiąc torebek",
+          "correct": "pomoc dwu rodzinom; z tysiącem torebek",
+          "trap": "dwóch — это Род./Местн. п., но НЕ Дательный (dwu / dwóm). А tysiąc склоняется как обычное существительное!"
+        }
+      ],
+      "documents": [
+        {
+          "id": "d4-01",
+          "refNumber": "USC/2026/04-A",
+          "category": "Protokół",
+          "title": "Protokół ze spotkania w sprawie spadkowej",
+          "sender": "Urząd Stanu Cywilnego",
+          "date": "2026-03-23",
+          "paragraphs": [
+            [
+              { "type": "text", "text": "W sprawie spadkowej " },
+              {
+                "type": "token",
+                "id": "t1",
+                "shown": "trzech synów odbyli",
+                "correct": "trzech synów odbyło",
+                "options": ["trzech synów odbyli", "trzech synów odbyło", "trzej synowie odbyło"],
+                "ruleId": "4.1",
+                "explanation": "Нарушен § 4.1: с формой trzech synów глагол ставится в ср. род ед. ч. — odbyło."
+              },
+              { "type": "text", "text": " obowiązkowe spotkanie z mediatorem urzędowym. W ramach zbiórki charytatywnej przyznano bony żywnościowe " },
+              {
+                "type": "token",
+                "id": "t2",
+                "shown": "dwa rodzinom",
+                "correct": "dwu rodzinom",
+                "options": ["dwa rodzinom", "dwu rodzinom", "dwóch rodzinom"],
+                "ruleId": "4.3",
+                "explanation": "Нарушен § 4.3: в Celownik нужно dwu rodzinom (или dwóm rodzinom)."
+              },
+              { "type": "text", "text": " poszkodowanym w pożarze. Protokół podpisano w obecności świadków." }
+            ]
+          ]
+        },
+        {
+          "id": "d4-02",
+          "refNumber": "WGO/2026/04-B",
+          "category": "Raport",
+          "title": "Raport z miejskiej akcji ekologicznej",
+          "sender": "Wydział Gospodarki Odpadami",
+          "date": "2026-03-24",
+          "paragraphs": [
+            [
+              { "type": "text", "text": "Podczas akcji ekologicznej wolontariusze rozdali mieszkańcom pakiety " },
+              {
+                "type": "token",
+                "id": "t1",
+                "shown": "z tysiąc torebek",
+                "correct": "z tysiącem torebek",
+                "options": ["z tysiąc torebek", "z tysiącem torebek", "z tysiącu torebek"],
+                "ruleId": "4.3",
+                "explanation": "Нарушен § 4.3: после предлога z (Narzędnik) существительное tysiąc склоняется — z tysiącem torebek."
+              },
+              { "type": "text", "text": " wielokrotnego użytku. W sprzątaniu parku " },
+              {
+                "type": "token",
+                "id": "t2",
+                "shown": "dziesięciu urzędników wzięli",
+                "correct": "dziesięciu urzędników wzięło",
+                "options": ["dziesięciu urzędników wzięli", "dziesięciu urzędników wzięło", "dziesięć urzędników wzięli"],
+                "ruleId": "4.2",
+                "explanation": "Нарушен § 4.2: после числительного 5+ (dziesięciu) глагол всегда в ср. роде ед. ч. — wzięło."
+              },
+              { "type": "text", "text": " aktywny udział. " },
+              {
+                "type": "token",
+                "id": "t3",
+                "shown": "Trzej kierownicy nadzorowali",
+                "correct": "Trzej kierownicy nadzorowali",
+                "options": ["Trzej kierownicy nadzorowali", "Trzej kierownicy nadzorowało", "Trzech kierowników nadzorowali"],
+                "ruleId": "4.1",
+                "explanation": "Нарушен § 4.1: форма Именительного падежа Trzej kierownicy согласуется с nadzorowali."
+              },
+              { "type": "text", "text": " wywóz odpadów." }
+            ]
+          ]
+        },
+        {
+          "id": "d4-03",
+          "refNumber": "KM/2026/04-C",
+          "category": "Wniosek",
+          "title": "Przydział lokali socjalnych",
+          "sender": "Komisja Mieszkaniowa",
+          "date": "2026-03-25",
+          "paragraphs": [
+            [
+              { "type": "text", "text": "Informujemy, że " },
+              {
+                "type": "token",
+                "id": "t1",
+                "shown": "trzej wnioskodawcy złożyło",
+                "correct": "trzej wnioskodawcy złożyli",
+                "options": ["trzej wnioskodawcy złożyło", "trzej wnioskodawcy złożyli", "trzech wnioskodawców złożyli"],
+                "ruleId": "4.1",
+                "explanation": "Нарушен § 4.1: при Именительном падеже trzej wnioskodawcy глагол стоит во мн. ч. — złożyli."
+              },
+              { "type": "text", "text": " komplet wymaganych załączników w terminie. Miasto przekazało klucze do lokali socjalnych " },
+              {
+                "type": "token",
+                "id": "t2",
+                "shown": "dwóch rodzinom",
+                "correct": "dwu rodzinom",
+                "options": ["dwóch rodzinom", "dwu rodzinom", "dwoje rodzinom"],
+                "ruleId": "4.3",
+                "explanation": "Нарушен § 4.3: в Celownik используется dwu rodzinom (dwóch — это форма Род./Местн. п.)."
+              },
+              { "type": "text", "text": " z listy priorytetowej. Kolejne przydziały nastąpią w czerwcu." }
+            ]
+          ]
+        },
+        {
+          "id": "d4-04",
+          "refNumber": "BZP/2026/04-D",
+          "category": "Pismo urzędowe",
+          "title": "Informacja o otwarciu ofert przetargowych",
+          "sender": "Biuro Zamówień Publicznych",
+          "date": "2026-03-26",
+          "paragraphs": [
+            [
+              { "type": "text", "text": "Do przetargu na dostawę sprzętu biurowego " },
+              {
+                "type": "token",
+                "id": "t1",
+                "shown": "sześciu oferentów przystąpili",
+                "correct": "sześciu oferentów przystąpiło",
+                "options": ["sześciu oferentów przystąpili", "sześciu oferentów przystąpiło", "sześć oferentów przystąpiło"],
+                "ruleId": "4.2",
+                "explanation": "Нарушен § 4.2: числительное sześciu требует глагола в ед. ч. ср. рода — przystąpiło."
+              },
+              { "type": "text", "text": " przed upływem wyznaczonej godziny. Dostawca złożył zamówienie " },
+              {
+                "type": "token",
+                "id": "t2",
+                "shown": "z tysiąc egzemplarzy",
+                "correct": "z tysiącem egzemplarzy",
+                "options": ["z tysiąc egzemplarzy", "z tysiącem egzemplarzy", "z tysiąca egzemplarzy"],
+                "ruleId": "4.3",
+                "explanation": "Нарушен § 4.3: в Narzędnik с предлогом z нужно z tysiącem egzemplarzy."
+              },
+              { "type": "text", "text": " nowych formularzy. Oferty zostaną otwarte w piątek." }
+            ]
+          ]
+        },
+        {
+          "id": "d4-05",
+          "refNumber": "WSR/2026/04-E",
+          "category": "Ogłoszenie",
+          "title": "Podsumowanie miejskiego biegu charytatywnego",
+          "sender": "Wydział Sportu i Rekreacji",
+          "date": "2026-03-27",
+          "paragraphs": [
+            [
+              { "type": "text", "text": "W miejskim biegu charytatywnym " },
+              {
+                "type": "token",
+                "id": "t1",
+                "shown": "trzej synowie odbyli",
+                "correct": "trzej synowie odbyli",
+                "options": ["trzej synowie odbyli", "trzej synowie odbyło", "trzech synów odbyli"],
+                "ruleId": "4.1",
+                "explanation": "Нарушен § 4.1: форма trzej synowie верно согласуется с odbyli."
+              },
+              { "type": "text", "text": " pełny dystans wraz z drużyną seniorów. W organizacji zawodów " },
+              {
+                "type": "token",
+                "id": "t2",
+                "shown": "ośmiu wolontariuszy pomogło",
+                "correct": "ośmiu wolontariuszy pomogło",
+                "options": ["ośmiu wolontariuszy pomogło", "ośmiu wolontariuszy pomogli", "osiem wolontariuszy pomogli"],
+                "ruleId": "4.2",
+                "explanation": "Нарушен § 4.2: ośmiu wolontariuszy верно согласуется со ср. родом pomogło."
+              },
+              { "type": "text", "text": " przy obsłudze punktów z wodą. Organizatorzy przygotowali pakiet " },
+              {
+                "type": "token",
+                "id": "t3",
+                "shown": "z tysiącem medali",
+                "correct": "z tysiącem medali",
+                "options": ["z tysiącem medali", "z tysiąc medali", "z tysiącu medali"],
+                "ruleId": "4.3",
+                "explanation": "Нарушен § 4.3: Narzędnik с предлогом z — z tysiącem medali."
+              },
+              { "type": "text", "text": " dla wszystkich uczestników." }
+            ]
+          ]
+        },
+        {
+          "id": "d4-06",
+          "refNumber": "RD/2026/04-F",
+          "category": "Protokół",
+          "title": "Wyniki głosowania w sprawie nazwy skweru",
+          "sender": "Rada Dzielnicy",
+          "date": "2026-03-28",
+          "paragraphs": [
+            [
+              { "type": "text", "text": "Podczas głosowania " },
+              {
+                "type": "token",
+                "id": "t1",
+                "shown": "dwóch radnych głosowali",
+                "correct": "dwóch radnych głosowało",
+                "options": ["dwóch radnych głosowali", "dwóch radnych głosowało", "dwaj radni głosowało"],
+                "ruleId": "4.1",
+                "explanation": "Нарушен § 4.1: после dwóch radnych глагол ставится в ср. роде ед. ч. — głosowało."
+              },
+              { "type": "text", "text": " przeciwko zmianie nazwy skweru. Natomiast " },
+              {
+                "type": "token",
+                "id": "t2",
+                "shown": "pięciu mieszkańców poparli",
+                "correct": "pięciu mieszkańców poparło",
+                "options": ["pięciu mieszkańców poparli", "pięciu mieszkańców poparło", "pięć mieszkańców poparło"],
+                "ruleId": "4.2",
+                "explanation": "Нарушен § 4.2: pięciu mieszkańców требует ср. рода глагола — poparło."
+              },
+              { "type": "text", "text": " projekt posadzenia nowych drzew. Uchwała została przyjęta większością głosów." }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "day": 5,
+      "code": "DZIEŃ 05",
+      "title": "Imiesłowy",
+      "subtitle": "Действительные, страдательные и деепричастия",
+      "section": "§ 5",
+      "rules": [
+        {
+          "id": "5.1",
+          "title": "Действительное причастие (-ący)",
+          "formula": "объект САМ выполняет действие → суффикс -ąc- (stanowiącego, emitujące)",
+          "wrong": "pojazdy emitowane spaliny; obiekt stanowiony zagrożenie",
+          "correct": "pojazdy emitujące spaliny; obiekt stanowiący zagrożenie",
+          "trap": "Если объект активен (сам выделяет газы / сам представляет угрозу), нужен суффикс -ąc-!"
+        },
+        {
+          "id": "5.2",
+          "title": "Страдательное причастие (-ny / -ony / -ty)",
+          "formula": "действие НАД объектом (+ często przez...) → -ny / -ty",
+          "wrong": "tereny zanieczyszczające przez fabrykę; hałasy wywołujące przez ruch",
+          "correct": "tereny zanieczyszczone przez fabrykę; hałasy wywoływane przez ruch",
+          "trap": "Предлог przez + Biernik — чёткий маркер страдательного причастия!"
+        },
+        {
+          "id": "5.3",
+          "title": "Деепричастие одновременности (-ąc)",
+          "formula": "основа 3 л. мн. ч. (rezygnują) + -c → Rezygnując (неизменяемо!)",
+          "wrong": "Rezygnowając z dotacji; Składający pismo, załączamy...",
+          "correct": "Rezygnując z dotacji; Składając pismo, załączamy...",
+          "trap": "Деепричастие на -ąc не имеет родовых окончаний и образуется от rezygnują, а не от rezygnować."
+        }
+      ],
+      "documents": [
+        {
+          "id": "d5-01",
+          "refNumber": "WOS/2026/05-A",
+          "category": "Raport",
+          "title": "Kontrola zakładów przemysłowych i wód gruntowych",
+          "sender": "Wydział Ochrony Środowiska",
+          "date": "2026-03-30",
+          "paragraphs": [
+            [
+              { "type": "text", "text": "Inspekcja skontrolowała zakłady przemysłowe " },
+              {
+                "type": "token",
+                "id": "t1",
+                "shown": "emitowane",
+                "correct": "emitujące",
+                "options": ["emitowane", "emitujące", "emitując"],
+                "ruleId": "5.1",
+                "explanation": "Нарушен § 5.1: заводы сами выделяют пыль — нужно действительное причастие emitujące."
+              },
+              { "type": "text", "text": " nadmierną ilość pyłów do atmosfery. Zabezpieczono próbki wód z terenów " },
+              {
+                "type": "token",
+                "id": "t2",
+                "shown": "zanieczyszczających",
+                "correct": "zanieczyszczonych",
+                "options": ["zanieczyszczających", "zanieczyszczonych", "zanieczyszczając"],
+                "ruleId": "5.2",
+                "explanation": "Нарушен § 5.2: маркер przez nielegalne składowisko указывает на страдательное причастие zanieczyszczonych."
+              },
+              { "type": "text", "text": " przez nielegalne składowisko. Urząd zamknął wjazd do obiektu " },
+              {
+                "type": "token",
+                "id": "t3",
+                "shown": "stanowiącego",
+                "correct": "stanowiącego",
+                "options": ["stanowiącego", "stanowionego", "stanowiąc"],
+                "ruleId": "5.1",
+                "explanation": "Нарушен § 5.1: объект сам представляет угрозу — верно stanowiącego."
+              },
+              { "type": "text", "text": " zagrożenie dla mieszkańców." }
+            ]
+          ]
+        },
+        {
+          "id": "d5-02",
+          "refNumber": "PIS/2026/05-B",
+          "category": "Pismo urzędowe",
+          "title": "Informacja o wpływie smogu na zdrowie",
+          "sender": "Powiatowy Inspektorat Sanitarny",
+          "date": "2026-03-31",
+          "paragraphs": [
+            [
+              { "type": "text", "text": "W raporcie zdrowotnym zwrócono uwagę na alergie " },
+              {
+                "type": "token",
+                "id": "t1",
+                "shown": "wywołujące",
+                "correct": "wywoływane",
+                "options": ["wywołujące", "wywoływane", "wywołując"],
+                "ruleId": "5.2",
+                "explanation": "Нарушен § 5.2: аллергии вызываются смогом (przez wysokie stężenie) — нужно wywoływane."
+              },
+              { "type": "text", "text": " przez wysokie stężenie smogu w okresie grzewczym. " },
+              {
+                "type": "token",
+                "id": "t2",
+                "shown": "Rezygnowając",
+                "correct": "Rezygnując",
+                "options": ["Rezygnowając", "Rezygnując", "Rezygnujący"],
+                "ruleId": "5.3",
+                "explanation": "Нарушен § 5.3: деепричастие от rezygnują — Rezygnując (без -owa-)."
+              },
+              { "type": "text", "text": " z palenia węglem, mieszkańcy znacząco poprawiają jakość powietrza. Miasto nadal prowadzi nabór wniosków o wymianę pieców." }
+            ]
+          ]
+        },
+        {
+          "id": "d5-03",
+          "refNumber": "ZDM/2026/05-C",
+          "category": "Wniosek",
+          "title": "Wniosek o usunięcie drzewa przy linii energetycznej",
+          "sender": "Zarząd Dróg Miejskich",
+          "date": "2026-04-01",
+          "paragraphs": [
+            [
+              { "type": "text", "text": "Wnioskujemy o pilne usunięcie drzewa " },
+              {
+                "type": "token",
+                "id": "t1",
+                "shown": "stanowionego",
+                "correct": "stanowiącego",
+                "options": ["stanowionego", "stanowiącego", "stanowiąc"],
+                "ruleId": "5.1",
+                "explanation": "Нарушен § 5.1: дерево само представляет угрозу — действительное причастие stanowiącego."
+              },
+              { "type": "text", "text": " bezpośrednie zagrożenie dla linii energetycznej. " },
+              {
+                "type": "token",
+                "id": "t2",
+                "shown": "Składający",
+                "correct": "Składając",
+                "options": ["Składający", "Składając", "Składany"],
+                "ruleId": "5.3",
+                "explanation": "Нарушен § 5.3: обстоятельство действия («подавая письмо, прилагаем...») требует деепричастия Składając."
+              },
+              { "type": "text", "text": " niniejsze pismo, załączamy dokumentację fotograficzną z oględzin. Prace zostaną wykonane na odcinku " },
+              {
+                "type": "token",
+                "id": "t3",
+                "shown": "wyłączonym",
+                "correct": "wyłączonym",
+                "options": ["wyłączonym", "wyłączającym", "wyłączając"],
+                "ruleId": "5.2",
+                "explanation": "Нарушен § 5.2: участок перекрыт для движения — верно wyłączonym."
+              },
+              { "type": "text", "text": " z ruchu kołowego." }
+            ]
+          ]
+        },
+        {
+          "id": "d5-04",
+          "refNumber": "WK/2026/05-D",
+          "category": "Ogłoszenie",
+          "title": "Zasady wjazdu do strefy czystego transportu",
+          "sender": "Wydział Komunikacji",
+          "date": "2026-04-02",
+          "paragraphs": [
+            [
+              { "type": "text", "text": "Od pierwszego lipca do strefy czystego transportu nie wjadą pojazdy " },
+              {
+                "type": "token",
+                "id": "t1",
+                "shown": "emitowane",
+                "correct": "emitujące",
+                "options": ["emitowane", "emitujące", "emitując"],
+                "ruleId": "5.1",
+                "explanation": "Нарушен § 5.1: автомобили сами выделяют выхлопы — emitujące."
+              },
+              { "type": "text", "text": " spaliny powyżej normy Euro 4. Przepisy obejmą również drogi " },
+              {
+                "type": "token",
+                "id": "t2",
+                "shown": "remontujące",
+                "correct": "remontowane",
+                "options": ["remontujące", "remontowane", "remontując"],
+                "ruleId": "5.2",
+                "explanation": "Нарушен § 5.2: дороги ремонтируются управлением (przez zarząd) — страдательное причастие remontowane."
+              },
+              { "type": "text", "text": " obecnie przez zarząd miejski. Kierowcy mogą sprawdzić status swojego auta w bazie online." }
+            ]
+          ]
+        },
+        {
+          "id": "d5-05",
+          "refNumber": "KDD/2026/05-E",
+          "category": "Protokół",
+          "title": "Protokół z posiedzenia komisji dotacyjnej",
+          "sender": "Komisja ds. Dotacji",
+          "date": "2026-04-03",
+          "paragraphs": [
+            [
+              {
+                "type": "token",
+                "id": "t1",
+                "shown": "Rezygnując",
+                "correct": "Rezygnując",
+                "options": ["Rezygnując", "Rezygnowając", "Rezygnujący"],
+                "ruleId": "5.3",
+                "explanation": "Нарушен § 5.3: правильная форма деепричастия — Rezygnując."
+              },
+              { "type": "text", "text": " z udziału w programie, wnioskodawca zobowiązany jest złożyć pisemne oświadczenie. Zatwierdzono plan oczyszczania terenów " },
+              {
+                "type": "token",
+                "id": "t2",
+                "shown": "zanieczyszczonych",
+                "correct": "zanieczyszczonych",
+                "options": ["zanieczyszczonych", "zanieczyszczających", "zanieczyszczając"],
+                "ruleId": "5.2",
+                "explanation": "Нарушен § 5.2: земли загрязнены — верно страдательное причастие zanieczyszczonych."
+              },
+              { "type": "text", "text": " w wyniku dawnej działalności przemysłowej. Komisja pozytywnie oceniła projekt " },
+              {
+                "type": "token",
+                "id": "t3",
+                "shown": "wspierający",
+                "correct": "wspierający",
+                "options": ["wspierający", "wspierany", "wspierając"],
+                "ruleId": "5.1",
+                "explanation": "Нарушен § 5.1: проект сам поддерживает ремесленников — верно wspierający."
+              },
+              { "type": "text", "text": " lokalnych rzemieślników." }
+            ]
+          ]
+        },
+        {
+          "id": "d5-06",
+          "refNumber": "SCP/2026/05-F",
+          "category": "Skarga",
+          "title": "Skarga na nocny transport ciężarowy",
+          "sender": "Stowarzyszenie „Czyste Powietrze”",
+          "date": "2026-04-04",
+          "paragraphs": [
+            [
+              { "type": "text", "text": "Mieszkańcy zgłaszają uciążliwe hałasy " },
+              {
+                "type": "token",
+                "id": "t1",
+                "shown": "wywołujące",
+                "correct": "wywoływane",
+                "options": ["wywołujące", "wywoływane", "wywołując"],
+                "ruleId": "5.2",
+                "explanation": "Нарушен § 5.2: шум вызывается транспортом (przez nocny transport) — wywoływane."
+              },
+              { "type": "text", "text": " przez nocny transport ciężarowy w centrum. " },
+              {
+                "type": "token",
+                "id": "t2",
+                "shown": "Ignorujący",
+                "correct": "Ignorując",
+                "options": ["Ignorujący", "Ignorując", "Ignorowając"],
+                "ruleId": "5.3",
+                "explanation": "Нарушен § 5.3: деепричастие от ignorują — Ignorując."
+              },
+              { "type": "text", "text": " wcześniejsze apele, przewoźnicy nadal omijają obwodnicę. Domagamy się wzmożonych kontroli straży miejskiej." }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "day": 6,
+      "code": "DZIEŃ 06",
+      "title": "Formy nieosobowe (-no/-to, się) i strona bierna",
+      "subtitle": "Безличные формы и страдательный залог",
+      "section": "§ 6",
+      "rules": [
+        {
+          "id": "6.1",
+          "title": "Безличные формы на -no / -to",
+          "formula": "прошедшее время БЕЗ подлежащего (+ Biernik), БЕЗ się и БЕЗ zostało",
+          "wrong": "przywrócono się ruch; zostało zamontowano tablice",
+          "correct": "przywrócono ruch; zamontowano tablice; zarezerwowano środki",
+          "trap": "Никогда не сочетайте -no/-to со словом zostało или частицей się!"
+        },
+        {
+          "id": "6.2",
+          "title": "Страдательный залог (być / zostać + причастие)",
+          "formula": "есть подлежащее в Mianownik (и/или przez + исполнитель) → jest wspierana / została zarezerwowana",
+          "wrong": "Wspierano rewitalizacja przez samorząd",
+          "correct": "Jest wspierana rewitalizacja przez samorząd",
+          "trap": "Если слово стоит в Именительном падеже (rewitalizacja, sala, latarnia), используйте пассив, а не -no/-to."
+        },
+        {
+          "id": "6.3",
+          "title": "Безличное настоящее с się",
+          "formula": "регулярное правило сейчас → czas teraźniejszy + się (składa się, przyjmuje się)",
+          "wrong": "Zgodnie z regulaminem skargi składano w kancelarii",
+          "correct": "Zgodnie z regulaminem skargi składa się w kancelarii",
+          "trap": "Формы на -no/-to выражают ТОЛЬКО прошлое — для действующего правила нужна форма с się."
+        }
+      ],
+      "documents": [
+        {
+          "id": "d6-01",
+          "refNumber": "ZTM/2026/06-A",
+          "category": "Ogłoszenie",
+          "title": "Wznowienie ruchu tramwajowego na ul. Głównej",
+          "sender": "Zarząd Transportu Miejskiego",
+          "date": "2026-04-06",
+          "paragraphs": [
+            [
+              { "type": "text", "text": "Informujemy, że po zakończeniu awarii wodociągowej " },
+              {
+                "type": "token",
+                "id": "t1",
+                "shown": "przywrócono się",
+                "correct": "przywrócono",
+                "options": ["przywrócono się", "przywrócono", "przywrócona"],
+                "ruleId": "6.1",
+                "explanation": "Нарушен § 6.1: форма на -no/-to не сочетается с частицей się — верно przywrócono."
+              },
+              { "type": "text", "text": " już normalny ruch tramwajowy na ulicy Głównej. Na wszystkich przystankach " },
+              {
+                "type": "token",
+                "id": "t2",
+                "shown": "zostało zamontowano",
+                "correct": "zamontowano",
+                "options": ["zostało zamontowano", "zamontowano", "zamontowało się"],
+                "ruleId": "6.1",
+                "explanation": "Нарушен § 6.1: безличная форма zamontowano употребляется без вспомогательного zostało."
+              },
+              { "type": "text", "text": " nowe tablice elektroniczne. Przebudowa pętli " },
+              {
+                "type": "token",
+                "id": "t3",
+                "shown": "jest wspierana",
+                "correct": "jest wspierana",
+                "options": ["jest wspierana", "wspierano", "wspierało się"],
+                "ruleId": "6.2",
+                "explanation": "Нарушен § 6.2: при подлежащем przebudowa в Именительном падеже верно jest wspierana."
+              },
+              { "type": "text", "text": " ze środków unijnych." }
+            ]
+          ]
+        },
+        {
+          "id": "d6-02",
+          "refNumber": "WRM/2026/06-B",
+          "category": "Raport",
+          "title": "Postępy programu rewitalizacji śródmieścia",
+          "sender": "Wydział Rozwoju Miasta",
+          "date": "2026-04-07",
+          "paragraphs": [
+            [
+              { "type": "text", "text": "W ramach nowej strategii miejskiej przez samorząd aktywnie " },
+              {
+                "type": "token",
+                "id": "t1",
+                "shown": "wspierano",
+                "correct": "jest wspierana",
+                "options": ["wspierano", "jest wspierana", "wspierało się"],
+                "ruleId": "6.2",
+                "explanation": "Нарушен § 6.2: есть подлежащее rewitalizacja (Mianownik) и przez samorząd — нужен пассив jest wspierana."
+              },
+              { "type": "text", "text": " rewitalizacja zabytkowego śródmieścia. W zeszłym tygodniu " },
+              {
+                "type": "token",
+                "id": "t2",
+                "shown": "zarezerwowano się",
+                "correct": "zarezerwowano",
+                "options": ["zarezerwowano się", "zarezerwowano", "zarezerwowana"],
+                "ruleId": "6.1",
+                "explanation": "Нарушен § 6.1: форма на -no/-to не принимает się — zarezerwowano."
+              },
+              { "type": "text", "text": " środki na renowację trzech kamienic. Kolejny etap prac rozpocznie się jesienią." }
+            ]
+          ]
+        },
+        {
+          "id": "d6-03",
+          "refNumber": "BOM/2026/06-C",
+          "category": "Pismo urzędowe",
+          "title": "Tryb składania i rozpatrywania skarg",
+          "sender": "Biuro Obsługi Mieszkańców",
+          "date": "2026-04-08",
+          "paragraphs": [
+            [
+              { "type": "text", "text": "Zgodnie z obowiązującym regulaminem skargi pisemne " },
+              {
+                "type": "token",
+                "id": "t1",
+                "shown": "składano",
+                "correct": "składa się",
+                "options": ["składano", "składa się", "złożono"],
+                "ruleId": "6.3",
+                "explanation": "Нарушен § 6.3: действующее регулярное правило (zgodnie z regulaminem) требует настоящего времени с się — składa się."
+              },
+              { "type": "text", "text": " w kancelarii ogólnej od poniedziałku do piątku. Każda sprawa " },
+              {
+                "type": "token",
+                "id": "t2",
+                "shown": "rozpatrywano",
+                "correct": "jest rozpatrywana",
+                "options": ["rozpatrywano", "jest rozpatrywana", "rozpatrzyło się"],
+                "ruleId": "6.2",
+                "explanation": "Нарушен § 6.2: при подлежащем każda sprawa и przez właściwy wydział нужен пассив jest rozpatrywana."
+              },
+              { "type": "text", "text": " przez właściwy wydział w ciągu 30 dni. W ubiegłym roku " },
+              {
+                "type": "token",
+                "id": "t3",
+                "shown": "wydano",
+                "correct": "wydano",
+                "options": ["wydano", "wydano się", "zostało wydano"],
+                "ruleId": "6.1",
+                "explanation": "Нарушен § 6.1: завершённое действие в прошлом без подлежащего — верно wydano."
+              },
+              { "type": "text", "text": " ponad cztery tysiące decyzji." }
+            ]
+          ]
+        },
+        {
+          "id": "d6-04",
+          "refNumber": "WI/2026/06-D",
+          "category": "Protokół",
+          "title": "Odbiór techniczny nowego budynku szkoły",
+          "sender": "Wydział Infrastruktury",
+          "date": "2026-04-09",
+          "paragraphs": [
+            [
+              { "type": "text", "text": "W nowym budynku szkoły " },
+              {
+                "type": "token",
+                "id": "t1",
+                "shown": "zostało zamontowano",
+                "correct": "zamontowano",
+                "options": ["zostało zamontowano", "zamontowano", "zamontowana"],
+                "ruleId": "6.1",
+                "explanation": "Нарушен § 6.1: форма на -no/-to не сочетается со словом zostało — zamontowano."
+              },
+              { "type": "text", "text": " energooszczędne oświetlenie LED. Dodatkowo główna sala konferencyjna " },
+              {
+                "type": "token",
+                "id": "t2",
+                "shown": "zarezerwowano",
+                "correct": "została zarezerwowana",
+                "options": ["zarezerwowano", "została zarezerwowana", "zarezerwowała się"],
+                "ruleId": "6.2",
+                "explanation": "Нарушен § 6.2: есть подлежащее główna sala konferencyjna (Mianownik ж. р.) — нужна форма została zarezerwowana."
+              },
+              { "type": "text", "text": " już na inaugurację roku szkolnego. Odbiór techniczny zakończył się bez zastrzeżeń." }
+            ]
+          ]
+        },
+        {
+          "id": "d6-05",
+          "refNumber": "WGL/2026/06-E",
+          "category": "Ogłoszenie",
+          "title": "Środki na remonty świetlic i podwórek",
+          "sender": "Wydział Gospodarki Lokalowej",
+          "date": "2026-04-10",
+          "paragraphs": [
+            [
+              { "type": "text", "text": "W budżecie na bieżący rok " },
+              {
+                "type": "token",
+                "id": "t1",
+                "shown": "zarezerwowano",
+                "correct": "zarezerwowano",
+                "options": ["zarezerwowano", "zarezerwowano się", "zostało zarezerwowano"],
+                "ruleId": "6.1",
+                "explanation": "Нарушен § 6.1: безличное прошедшее без подлежащего — верно zarezerwowano."
+              },
+              { "type": "text", "text": " dodatkową pulę pieniędzy na remonty świetlic. Obecnie " },
+              {
+                "type": "token",
+                "id": "t2",
+                "shown": "jest wspierana",
+                "correct": "jest wspierana",
+                "options": ["jest wspierana", "wspierano", "wspierała się"],
+                "ruleId": "6.2",
+                "explanation": "Нарушен § 6.2: подлежащее rewitalizacja согласуется с пассивом jest wspierana."
+              },
+              { "type": "text", "text": " rewitalizacja podwórek na Starym Mieście. Wnioski o dofinansowanie " },
+              {
+                "type": "token",
+                "id": "t3",
+                "shown": "przyjmuje się",
+                "correct": "przyjmuje się",
+                "options": ["przyjmuje się", "przyjęto", "przyjmowano"],
+                "ruleId": "6.3",
+                "explanation": "Нарушен § 6.3: действующий порядок приёма заявлений — przyjmuje się."
+              },
+              { "type": "text", "text": " w punkcie informacyjnym do końca maja." }
+            ]
+          ]
+        },
+        {
+          "id": "d6-06",
+          "refNumber": "SM/2026/06-F",
+          "category": "Raport",
+          "title": "Usuwanie skutków wichury w dzielnicy",
+          "sender": "Straż Miejska",
+          "date": "2026-04-11",
+          "paragraphs": [
+            [
+              { "type": "text", "text": "Po usunięciu powalonych drzew " },
+              {
+                "type": "token",
+                "id": "t1",
+                "shown": "przywrócona",
+                "correct": "przywrócono",
+                "options": ["przywrócona", "przywrócono", "przywrócono się"],
+                "ruleId": "6.1",
+                "explanation": "Нарушен § 6.1: дополнение bezpieczny przejazd стоит в Biernik, подлежащего нет — нужна форма przywrócono."
+              },
+              { "type": "text", "text": " bezpieczny przejazd aleją Parkową. Uszkodzona latarnia " },
+              {
+                "type": "token",
+                "id": "t2",
+                "shown": "naprawiono",
+                "correct": "została naprawiona",
+                "options": ["naprawiono", "została naprawiona", "naprawiło się"],
+                "ruleId": "6.2",
+                "explanation": "Нарушен § 6.2: при подлежащем uszkodzona latarnia и przez pogotowie нужен пассив została naprawiona."
+              },
+              { "type": "text", "text": " przez pogotowie energetyczne jeszcze przed zmrokiem. Sytuacja w dzielnicy została opanowana." }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "day": 7,
+      "code": "DZIEŃ 07",
+      "title": "Transformacje i przyimki",
+      "subtitle": "Номинализация, предлог wbrew и устойчивые связки",
+      "section": "§ 7",
+      "rules": [
+        {
+          "id": "7.1",
+          "title": "Нормативная номинализация (-ość)",
+          "formula": "znać → znajomość | umieć → umiejętność (БЕЗ искусственных -anie/-enie)",
+          "wrong": "znanie języków; umienie obsługi",
+          "correct": "znajomość języków; umiejętność obsługi",
+          "trap": "Не образуйте отглагольные существительные znanie / umienie — на экзамене B2 это сразу снижает балл."
+        },
+        {
+          "id": "7.2",
+          "title": "Предлог wbrew + Celownik",
+          "formula": "wbrew + komu? czemu? (во мн. ч. строго на -om)",
+          "wrong": "wbrew oczekiwań; wbrew przepisy; wbrew zaleceń",
+          "correct": "wbrew oczekiwaniom; wbrew przepisom; wbrew zaleceniom",
+          "trap": "После wbrew ВСЕГДА идёт дательный падеж (Celownik), никогда не родительный!"
+        },
+        {
+          "id": "7.3",
+          "title": "Устойчивые глагольные связки",
+          "formula": "mówić na temat + Р.п. | dbać o + Вин. п.",
+          "wrong": "mówić w temacie budżetu; dbać nad porządkiem / za bezpieczeństwo",
+          "correct": "mówić na temat budżetu; dbać o porządek / o bezpieczeństwo",
+          "trap": "Запомните: dbać o kogo? o co? (Biernik), а w temacie — разговорный жаргон, недопустимый в уженде!"
+        }
+      ],
+      "documents": [
+        {
+          "id": "d7-01",
+          "refNumber": "BK/2026/07-A",
+          "category": "Ogłoszenie",
+          "title": "Nabór na stanowisko referenta",
+          "sender": "Biuro Kadr Urzędu Miasta",
+          "date": "2026-04-13",
+          "paragraphs": [
+            [
+              { "type": "text", "text": "Od kandydatów na stanowisko referenta wymagana jest bardzo dobra " },
+              {
+                "type": "token",
+                "id": "t1",
+                "shown": "znanie",
+                "correct": "znajomość",
+                "options": ["znanie", "znajomość", "poznanie"],
+                "ruleId": "7.1",
+                "explanation": "Нарушен § 7.1: от глагола znać нормативное существительное — znajomość."
+              },
+              { "type": "text", "text": " przepisów prawa administracyjnego. Dodatkowym atutem będzie " },
+              {
+                "type": "token",
+                "id": "t2",
+                "shown": "umienie",
+                "correct": "umiejętność",
+                "options": ["umienie", "umiejętność", "umięcie"],
+                "ruleId": "7.1",
+                "explanation": "Нарушен § 7.1: от глагола umieć нормативное существительное — umiejętność."
+              },
+              { "type": "text", "text": " obsługi rejestrów elektronicznych. Nowy pracownik powinien także " },
+              {
+                "type": "token",
+                "id": "t3",
+                "shown": "dbać o",
+                "correct": "dbać o",
+                "options": ["dbać o", "dbać nad", "dbać za"],
+                "ruleId": "7.3",
+                "explanation": "Нарушен § 7.3: глагол dbać управляет предлогом o + Biernik."
+              },
+              { "type": "text", "text": " terminową obsługę interesantów." }
+            ]
+          ]
+        },
+        {
+          "id": "d7-02",
+          "refNumber": "KB/2026/07-B",
+          "category": "Raport",
+          "title": "Sprawozdanie z wykonania budżetu",
+          "sender": "Komisja Budżetowa",
+          "date": "2026-04-14",
+          "paragraphs": [
+            [
+              {
+                "type": "token",
+                "id": "t1",
+                "shown": "Wbrew oczekiwań",
+                "correct": "Wbrew oczekiwaniom",
+                "options": ["Wbrew oczekiwań", "Wbrew oczekiwaniom", "Wbrew oczekiwania"],
+                "ruleId": "7.2",
+                "explanation": "Нарушен § 7.2: после wbrew всегда идёт Celownik — Wbrew oczekiwaniom."
+              },
+              { "type": "text", "text": " części radnych wpływy z podatków lokalnych wzrosły o sześć procent. Podczas debaty eksperci szeroko mówili " },
+              {
+                "type": "token",
+                "id": "t2",
+                "shown": "w temacie",
+                "correct": "na temat",
+                "options": ["w temacie", "na temat", "do tematu"],
+                "ruleId": "7.3",
+                "explanation": "Нарушен § 7.3: в деловом стиле вместо разговорного w temacie используется na temat."
+              },
+              { "type": "text", "text": " finansowania komunikacji miejskiej. Szczegółowe zestawienie zamieszczono w załączniku." }
+            ]
+          ]
+        },
+        {
+          "id": "d7-03",
+          "refNumber": "SK/2026/07-C",
+          "category": "Skarga",
+          "title": "Skarga na samowolną wycinkę krzewów",
+          "sender": "Mieszkańcy ul. Ogrodowej",
+          "date": "2026-04-15",
+          "paragraphs": [
+            [
+              { "type": "text", "text": "Inwestor rozpoczął wycinkę krzewów " },
+              {
+                "type": "token",
+                "id": "t1",
+                "shown": "wbrew przepisy",
+                "correct": "wbrew przepisom",
+                "options": ["wbrew przepisy", "wbrew przepisom", "wbrew przepisów"],
+                "ruleId": "7.2",
+                "explanation": "Нарушен § 7.2: предлог wbrew требует Celownik — wbrew przepisom."
+              },
+              { "type": "text", "text": " zawartym w decyzji środowiskowej. Administracja powinna lepiej " },
+              {
+                "type": "token",
+                "id": "t2",
+                "shown": "dbać nad porządkiem",
+                "correct": "dbać o porządek",
+                "options": ["dbać nad porządkiem", "dbać o porządek", "dbać za porządek"],
+                "ruleId": "7.3",
+                "explanation": "Нарушен § 7.3: устойчивое управление dbać o + Biernik — dbać o porządek."
+              },
+              { "type": "text", "text": " na terenach wspólnych. Oczekujemy, że urzędnicy wykażą się " },
+              {
+                "type": "token",
+                "id": "t3",
+                "shown": "umiejętnością",
+                "correct": "umiejętnością",
+                "options": ["umiejętnością", "umieniem", "umięciem"],
+                "ruleId": "7.1",
+                "explanation": "Нарушен § 7.1: в Narzędnik от umiejętność верно umiejętnością."
+              },
+              { "type": "text", "text": " szybkiego rozwiązania sporu." }
+            ]
+          ]
+        },
+        {
+          "id": "d7-04",
+          "refNumber": "WSO/2026/07-D",
+          "category": "Pismo urzędowe",
+          "title": "Wymagania dla kandydatów na przewodnika miejskiego",
+          "sender": "Wydział Spraw Obywatelskich",
+          "date": "2026-04-16",
+          "paragraphs": [
+            [
+              { "type": "text", "text": "Do wniosku o przyznanie licencji przewodnika miejskiego należy dołączyć certyfikat potwierdzający " },
+              {
+                "type": "token",
+                "id": "t1",
+                "shown": "znanie",
+                "correct": "znajomość",
+                "options": ["znanie", "znajomość", "znawstwo"],
+                "ruleId": "7.1",
+                "explanation": "Нарушен § 7.1: вместо искусственного znanie используйте znajomość."
+              },
+              { "type": "text", "text": " przynajmniej jednego języka obcego. Podczas egzaminu ustnego kandydat będzie mówił " },
+              {
+                "type": "token",
+                "id": "t2",
+                "shown": "o temacie",
+                "correct": "na temat",
+                "options": ["o temacie", "na temat", "w temacie"],
+                "ruleId": "7.3",
+                "explanation": "Нарушен § 7.3: правильная связка — mówić na temat + Dopełniacz."
+              },
+              { "type": "text", "text": " historii regionu. Terminy egzaminów ogłoszono na stronie BIP." }
+            ]
+          ]
+        },
+        {
+          "id": "d7-05",
+          "refNumber": "ZDB/2026/07-E",
+          "category": "Protokół",
+          "title": "Ocena bezpieczeństwa w rejonie szkół",
+          "sender": "Zespół ds. Bezpieczeństwa",
+          "date": "2026-04-17",
+          "paragraphs": [
+            [
+              {
+                "type": "token",
+                "id": "t1",
+                "shown": "Wbrew oczekiwaniom",
+                "correct": "Wbrew oczekiwaniom",
+                "options": ["Wbrew oczekiwaniom", "Wbrew oczekiwań", "Wbrew oczekiwania"],
+                "ruleId": "7.2",
+                "explanation": "Нарушен § 7.2: после wbrew верно Wbrew oczekiwaniom."
+              },
+              { "type": "text", "text": " sceptyków nowe przejścia dla pieszych znacznie ograniczyły liczbę kolizji. Służby miejskie stale " },
+              {
+                "type": "token",
+                "id": "t2",
+                "shown": "dbają o",
+                "correct": "dbają o",
+                "options": ["dbają o", "dbają nad", "dbają za"],
+                "ruleId": "7.3",
+                "explanation": "Нарушен § 7.3: глагол dbać верно сочетается с предлогом o."
+              },
+              { "type": "text", "text": " czytelność znaków drogowych wokół szkół. Wysoko oceniono także " },
+              {
+                "type": "token",
+                "id": "t3",
+                "shown": "umiejętność",
+                "correct": "umiejętność",
+                "options": ["umiejętność", "umienie", "umięcie"],
+                "ruleId": "7.1",
+                "explanation": "Нарушен § 7.1: нормативное существительное — umiejętność."
+              },
+              { "type": "text", "text": " współpracy między wydziałami." }
+            ]
+          ]
+        },
+        {
+          "id": "d7-06",
+          "refNumber": "DDK/2026/07-F",
+          "category": "Wniosek",
+          "title": "Wniosek o kontrolę przeciwpożarową obiektu",
+          "sender": "Dyrekcja Domu Kultury",
+          "date": "2026-04-18",
+          "paragraphs": [
+            [
+              {
+                "type": "token",
+                "id": "t1",
+                "shown": "Wbrew zaleceń",
+                "correct": "Wbrew zaleceniom",
+                "options": ["Wbrew zaleceń", "Wbrew zaleceniom", "Wbrew zalecenia"],
+                "ruleId": "7.2",
+                "explanation": "Нарушен § 7.2: после wbrew всегда идёт Celownik — Wbrew zaleceniom."
+              },
+              { "type": "text", "text": " straży pożarnej poprzedni najemca zablokował wyjście ewakuacyjne. Nowy zarządca musi posiadać " },
+              {
+                "type": "token",
+                "id": "t2",
+                "shown": "umienie",
+                "correct": "umiejętność",
+                "options": ["umienie", "umiejętność", "umięcie"],
+                "ruleId": "7.1",
+                "explanation": "Нарушен § 7.1: нормативная форма от umieć — umiejętność."
+              },
+              { "type": "text", "text": " prowadzenia dokumentacji technicznej oraz " },
+              {
+                "type": "token",
+                "id": "t3",
+                "shown": "dbać za bezpieczeństwo",
+                "correct": "dbać o bezpieczeństwo",
+                "options": ["dbać za bezpieczeństwo", "dbać o bezpieczeństwo", "dbać nad bezpieczeństwem"],
+                "ruleId": "7.3",
+                "explanation": "Нарушен § 7.3: правильно dbać o + Biernik — dbać o bezpieczeństwo."
+              },
+              { "type": "text", "text": " uczestników zajęć. Prosimy o niezwłoczną kontrolę obiektu." }
+            ]
+          ]
+        }
+      ]
+    }
+  ]
+}
