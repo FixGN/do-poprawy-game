@@ -4,10 +4,12 @@ import {
   buildShiftQueue,
   computeShiftDurationSeconds,
   evaluateDocument,
+  getDailyExamRecords,
   getPackProgress,
   getPendingVengefulCount,
   getUnlockedRules,
   indexPack,
+  recordExamResult,
   type PackIndex
 } from './engine';
 import { ICONS } from './icons';
@@ -48,7 +50,8 @@ interface ShiftState {
   totalChecked: number;
   upomnieniaCount: number;
   appearances: Record<string, number>;
-  codexPenalizedThisDoc: boolean;
+  examEligible: boolean;
+  isNewDailyBest: boolean;
   deadlineMs: number | null;
   remainingSec: number;
   timedOut: boolean;
@@ -108,6 +111,10 @@ export class AppUI {
     this.render();
   }
 
+  private isCodexBlocked(): boolean {
+    return this.view === 'shift' && this.progress.mode === 'egzamin';
+  }
+
   private setMode(mode: GameMode): void {
     if (this.progress.mode === mode) {
       return;
@@ -119,11 +126,15 @@ export class AppUI {
       if (mode === 'stazysta') {
         this.stopTimer();
         this.shift.deadlineMs = null;
-      } else if (!this.shift.evaluation && !this.shift.timedOut) {
-        const secs = this.shift.remainingSec > 0 ? this.shift.remainingSec : computeShiftDurationSeconds(this.shift.queue.length);
-        this.shift.remainingSec = secs;
-        this.shift.deadlineMs = Date.now() + secs * 1000;
-        this.startTimer();
+        this.shift.examEligible = false;
+      } else {
+        this.codexOpen = false;
+        if (!this.shift.evaluation && !this.shift.timedOut) {
+          const secs = this.shift.remainingSec > 0 ? this.shift.remainingSec : computeShiftDurationSeconds(this.shift.queue.length);
+          this.shift.remainingSec = secs;
+          this.shift.deadlineMs = Date.now() + secs * 1000;
+          this.startTimer();
+        }
       }
     }
     this.render();
@@ -151,7 +162,8 @@ export class AppUI {
       totalChecked: 0,
       upomnieniaCount: 0,
       appearances: {},
-      codexPenalizedThisDoc: false,
+      examEligible: isEgzamin,
+      isNewDailyBest: false,
       deadlineMs: isEgzamin ? Date.now() + duration * 1000 : null,
       remainingSec: duration,
       timedOut: false
@@ -161,6 +173,7 @@ export class AppUI {
     this.codexSectionFilter = dayNumber;
     this.highlightedRuleId = null;
     if (isEgzamin) {
+      this.codexOpen = false;
       this.startTimer();
     } else {
       this.stopTimer();
@@ -211,24 +224,8 @@ export class AppUI {
   }
 
   private openCodex(ruleId?: string): void {
-    if (
-      this.view === 'shift' &&
-      this.shift &&
-      !this.shift.evaluation &&
-      this.progress.mode === 'egzamin' &&
-      !this.shift.codexPenalizedThisDoc &&
-      this.shift.deadlineMs !== null
-    ) {
-      this.shift.codexPenalizedThisDoc = true;
-      this.shift.score = Math.max(0, this.shift.score - 20);
-      this.shift.deadlineMs -= 15_000;
-      this.shift.remainingSec = Math.max(0, Math.ceil((this.shift.deadlineMs - Date.now()) / 1000));
-      if (this.shift.remainingSec <= 0) {
-        this.shift.timedOut = true;
-        this.stopTimer();
-        this.finishShift();
-        return;
-      }
+    if (this.isCodexBlocked()) {
+      return;
     }
 
     this.codexOpen = true;
@@ -253,6 +250,9 @@ export class AppUI {
   }
 
   private toggleCodex(): void {
+    if (this.isCodexBlocked()) {
+      return;
+    }
     if (this.codexOpen) {
       this.codexOpen = false;
       this.render();
@@ -317,7 +317,6 @@ export class AppUI {
     this.shift.activeTokenId = null;
     this.shift.evaluation = null;
     this.shift.chosenStamp = null;
-    this.shift.codexPenalizedThisDoc = false;
     this.render();
   }
 
@@ -344,6 +343,17 @@ export class AppUI {
       bestAccuracy: Math.max(prev?.bestAccuracy ?? 0, accuracy),
       shiftsCompleted: (prev?.shiftsCompleted ?? 0) + 1
     };
+
+    if (this.progress.mode === 'egzamin' && this.shift.examEligible && this.shift.totalChecked > 0) {
+      const res = recordExamResult(
+        this.progress,
+        this.activePack.id,
+        this.shift.score,
+        accuracy,
+        this.shift.dayNumber
+      );
+      this.shift.isNewDailyBest = res.isNewDailyBest;
+    }
 
     saveProgress(this.progress);
     this.view = 'summary';
@@ -389,7 +399,7 @@ export class AppUI {
   }
 
   private render(): void {
-    const codexVisible = this.codexOpen;
+    const codexVisible = this.codexOpen && !this.isCodexBlocked();
     this.root.innerHTML = `
       <div class="app-shell">
         ${this.renderTopBar()}
@@ -410,7 +420,7 @@ export class AppUI {
   private renderTopBar(): string {
     const inShift = this.view === 'shift' && this.shift !== null;
     const isEgzamin = this.progress.mode === 'egzamin';
-    const showPenalty = inShift && isEgzamin && this.shift && !this.shift.evaluation && !this.shift.codexPenalizedThisDoc;
+    const codexBlocked = this.isCodexBlocked();
 
     return `
       <header class="topbar">
@@ -443,11 +453,11 @@ export class AppUI {
               `
               : ''
           }
-          <button type="button" class="btn" id="btn-toggle-codex">
-            ${ICONS.codex}
-            <span>Kodeks</span>
-            ${showPenalty ? '<span class="penalty-tag">-15s</span>' : ''}
-          </button>
+          ${
+            !codexBlocked
+              ? `<button type="button" class="btn" id="btn-toggle-codex">${ICONS.codex}<span>Kodeks</span></button>`
+              : ''
+          }
           <button type="button" class="btn" id="btn-open-json">
             ${ICONS.json}
             <span>JSON</span>
@@ -512,10 +522,11 @@ export class AppUI {
             </div>
             <div class="mode-info-card">
               <strong>Egzamin (Экзамен)</strong>
-              Таймер на смену. Подглядывание в Кодекс отнимает 15 сек и 20 pkt (один раз за документ).
+              Таймер на смену. Кодекс правил полностью отключён. Лучший результат за каждый календарный день попадает на график.
             </div>
           </div>
         </div>
+        ${this.renderExamLeaderboard()}
         <div class="days-grid">
           ${dayCards}
         </div>
@@ -661,11 +672,11 @@ export class AppUI {
       <div class="stamp-bar">
         <button type="button" class="stamp-btn stamp-btn-approve" data-stamp="zatwierdzono">
           <span class="stamp-main">${ICONS.check}<span>ZATWIERDZONO</span></span>
-          <span class="stamp-sub">Ошибок нет (или всё исправлено)</span>
+          <span class="stamp-sub">Документ чистый (0 ошибок)</span>
         </button>
         <button type="button" class="stamp-btn stamp-btn-reject" data-stamp="do_poprawy">
           <span class="stamp-main">${ICONS.reject}<span>DO POPRAWY</span></span>
-          <span class="stamp-sub">Отмечены исправления, вернуть</span>
+          <span class="stamp-sub">Есть ошибки — вернуть с правками</span>
         </button>
       </div>
     `;
@@ -686,15 +697,18 @@ export class AppUI {
       `);
     }
 
+    const codexBlocked = this.isCodexBlocked();
     for (const v of evalRes.violations) {
       slips.push(`
         <div class="printer-slip">
           <p class="slip-text">${this.escapeHtml(v.explanation)}</p>
           <div class="slip-meta">
             <span>Ваш выбор: <strong>${this.escapeHtml(v.chosen)}</strong> · Верно: <strong>${this.escapeHtml(v.correct)}</strong></span>
-            <button type="button" class="slip-rule-btn" data-open-rule="${this.escapeHtml(v.ruleId)}">
-              Открыть § ${this.escapeHtml(v.ruleId)}
-            </button>
+            ${
+              codexBlocked
+                ? `<span>§ ${this.escapeHtml(v.ruleId)}</span>`
+                : `<button type="button" class="slip-rule-btn" data-open-rule="${this.escapeHtml(v.ruleId)}">Открыть § ${this.escapeHtml(v.ruleId)}</button>`
+            }
           </div>
         </div>
       `);
@@ -808,10 +822,17 @@ export class AppUI {
       .flatMap((d) =>
         d.rules.map((r) => {
           const isHi = this.highlightedRuleId === r.id;
+          const detailsHtml =
+            r.details && r.details.length > 0
+              ? `<ul class="rule-details">${r.details
+                  .map((item) => `<li>${this.escapeHtml(item)}</li>`)
+                  .join('')}</ul>`
+              : '';
           return `
             <article class="rule-card ${isHi ? 'highlighted' : ''}" id="rule-${this.escapeHtml(r.id)}">
               <div class="rule-head">§ ${this.escapeHtml(r.id)} · ${this.escapeHtml(r.title)}</div>
               <div class="rule-formula">${this.escapeHtml(r.formula)}</div>
+              ${detailsHtml}
               <div class="rule-pair">
                 <span>❌ ${this.escapeHtml(r.wrong)}</span>
                 <span>✅ ${this.escapeHtml(r.correct)}</span>
@@ -860,6 +881,11 @@ export class AppUI {
           </div>
           <h1 class="doc-title" style="margin-bottom: 0;">Протокол работы инспектора</h1>
         </div>
+        ${
+          this.shift.isNewDailyBest
+            ? `<div class="record-badge">★ Новый рекорд дня (Egzamin)!</div>`
+            : ''
+        }
 
         <div class="summary-stats">
           <div class="stat-box">
@@ -888,6 +914,119 @@ export class AppUI {
           }
           <button type="button" class="btn" data-start-day="${this.shift.dayNumber}">Повторить смену</button>
           <button type="button" class="btn" id="btn-summary-hub">К списку дней</button>
+        </div>
+        ${this.renderExamLeaderboard(true)}
+      </section>
+    `;
+  }
+
+  private formatShortDate(isoDate: string): string {
+    const parts = isoDate.split('-');
+    return parts.length === 3 ? `${parts[2]}.${parts[1]}` : isoDate;
+  }
+
+  private formatFullDate(isoDate: string): string {
+    const parts = isoDate.split('-');
+    return parts.length === 3 ? `${parts[2]}.${parts[1]}.${parts[0]}` : isoDate;
+  }
+
+  private renderExamLeaderboard(compact = false): string {
+    const records = getDailyExamRecords(this.progress, this.activePack.id);
+    if (records.length === 0) {
+      if (compact) {
+        return '';
+      }
+      return `
+        <section class="leaderboard-card">
+          <div class="leaderboard-head">
+            <span class="leaderboard-title">${ICONS.chart}<span>Рейтинг Egzamin · Лучший результат за день</span></span>
+          </div>
+          <p class="leaderboard-empty">Пройдите смену в режиме <strong>Egzamin</strong>, чтобы зафиксировать лучший результат дня на графике.</p>
+        </section>
+      `;
+    }
+
+    const chartRecords = records.slice(-14);
+    const maxScore = Math.max(100, ...chartRecords.map((r) => r.bestScore));
+    const overallBest = Math.max(...chartRecords.map((r) => r.bestScore));
+
+    const svgW = 600;
+    const svgH = 210;
+    const padL = 44;
+    const padR = 16;
+    const padT = 24;
+    const padB = 34;
+    const plotW = svgW - padL - padR;
+    const plotH = svgH - padT - padB;
+    const slotW = plotW / chartRecords.length;
+    const barW = Math.min(44, Math.max(16, slotW * 0.56));
+
+    const gridLines = [0, 0.5, 1]
+      .map((ratio) => {
+        const y = Math.round(padT + plotH * (1 - ratio));
+        const val = Math.round(maxScore * ratio);
+        return `
+          <line x1="${padL}" y1="${y}" x2="${svgW - padR}" y2="${y}" stroke="#c7bda3" stroke-width="1" stroke-dasharray="4 4" />
+          <text x="${padL - 6}" y="${y + 4}" text-anchor="end" font-size="11" fill="#5b5749">${val}</text>
+        `;
+      })
+      .join('');
+
+    const points: string[] = [];
+    const barsHtml = chartRecords
+      .map((rec, idx) => {
+        const cx = padL + slotW * (idx + 0.5);
+        const h = Math.max(4, Math.round((rec.bestScore / maxScore) * plotH));
+        const x = Math.round(cx - barW / 2);
+        const y = Math.round(padT + plotH - h);
+        const isTop = rec.bestScore === overallBest && overallBest > 0;
+        const fill = isTop ? '#a52424' : '#245738';
+        points.push(`${Math.round(cx)},${y}`);
+        return `
+          <rect x="${x}" y="${y}" width="${Math.round(barW)}" height="${h}" fill="${fill}" rx="2" />
+          <text x="${Math.round(cx)}" y="${Math.max(13, y - 5)}" text-anchor="middle" font-size="11" font-weight="700" fill="#1c1d1a">${rec.bestScore}</text>
+          <text x="${Math.round(cx)}" y="${svgH - 12}" text-anchor="middle" font-size="11" fill="#5b5749">${this.escapeHtml(this.formatShortDate(rec.date))}</text>
+        `;
+      })
+      .join('');
+
+    const trendLine =
+      points.length >= 2
+        ? `<polyline points="${points.join(' ')}" fill="none" stroke="#1c1d1a" stroke-width="1.5" stroke-opacity="0.45" />`
+        : '';
+
+    const ranked = [...records]
+      .sort((a, b) => b.bestScore - a.bestScore || b.bestAccuracy - a.bestAccuracy)
+      .slice(0, 7);
+
+    const rowsHtml = ranked
+      .map((rec, idx) => {
+        return `
+          <div class="leaderboard-row">
+            <span class="leaderboard-rank">#${idx + 1}</span>
+            <span class="leaderboard-date">${this.escapeHtml(this.formatFullDate(rec.date))}</span>
+            <span class="leaderboard-meta">День ${rec.bestWorkDay} · ${rec.bestAccuracy}% · попыток: ${rec.attempts}</span>
+            <strong class="leaderboard-score">${rec.bestScore} pkt</strong>
+          </div>
+        `;
+      })
+      .join('');
+
+    return `
+      <section class="leaderboard-card">
+        <div class="leaderboard-head">
+          <span class="leaderboard-title">${ICONS.chart}<span>Рейтинг Egzamin · Лучший результат за день</span></span>
+          <span class="leaderboard-sub">Дней в зачёте: ${records.length}</span>
+        </div>
+        <div class="exam-chart-wrap">
+          <svg class="exam-chart-svg" viewBox="0 0 ${svgW} ${svgH}" role="img" aria-label="График лучших результатов Egzamin по дням">
+            ${gridLines}
+            ${barsHtml}
+            ${trendLine}
+          </svg>
+        </div>
+        <div class="leaderboard-list">
+          ${rowsHtml}
         </div>
       </section>
     `;

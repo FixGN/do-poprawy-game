@@ -1,6 +1,7 @@
 import type {
   CodexRule,
   ContentPack,
+  DailyExamRecord,
   DocProgress,
   EvaluationResult,
   GameDocument,
@@ -205,6 +206,8 @@ export function evaluateDocument(
   let stampError: string | null = null;
   if (!hadErrors && stamp === 'do_poprawy') {
     stampError = 'Документ составлен без ошибок — его нужно было утвердить печатью ZATWIERDZONO.';
+  } else if (hadErrors && stamp === 'zatwierdzono') {
+    stampError = 'В документе были ошибки — после указания исправлений бланк нужно отправить печатью DO POPRAWY.';
   } else if (hadErrors && violations.length > 0 && stamp === 'do_poprawy') {
     stampError = 'Чтобы отправить бланк DO POPRAWY, нужно отметить верные исправления всех ошибок.';
   }
@@ -291,4 +294,66 @@ export function getPendingVengefulCount(progress: ProgressState, packId: string)
 
 export function computeShiftDurationSeconds(queueLength: number): number {
   return Math.max(180, queueLength * 30);
+}
+
+export function getLocalDateKey(now: number = Date.now()): string {
+  const d = new Date(now);
+  const year = d.getFullYear();
+  const month = String(d.getMonth() + 1).padStart(2, '0');
+  const day = String(d.getDate()).padStart(2, '0');
+  return `${year}-${month}-${day}`;
+}
+
+export function recordExamResult(
+  progress: ProgressState,
+  packId: string,
+  score: number,
+  accuracy: number,
+  workDay: number,
+  now: number = Date.now()
+): { record: DailyExamRecord; isNewDailyBest: boolean } {
+  const packProg = getPackProgress(progress, packId);
+  if (!packProg.examDailyBest) {
+    packProg.examDailyBest = {};
+  }
+
+  const dateKey = getLocalDateKey(now);
+  const prev = packProg.examDailyBest[dateKey];
+
+  if (!prev) {
+    const created: DailyExamRecord = {
+      date: dateKey,
+      bestScore: score,
+      bestAccuracy: accuracy,
+      bestWorkDay: workDay,
+      attempts: 1,
+      achievedAt: now
+    };
+    packProg.examDailyBest[dateKey] = created;
+    return { record: created, isNewDailyBest: true };
+  }
+
+  prev.attempts += 1;
+  const isBetter =
+    score > prev.bestScore || (score === prev.bestScore && accuracy > prev.bestAccuracy);
+
+  if (isBetter) {
+    prev.bestScore = score;
+    prev.bestAccuracy = accuracy;
+    prev.bestWorkDay = workDay;
+    prev.achievedAt = now;
+  }
+
+  return { record: prev, isNewDailyBest: isBetter };
+}
+
+export function getDailyExamRecords(
+  progress: ProgressState,
+  packId: string
+): DailyExamRecord[] {
+  const examMap = progress.packs[packId]?.examDailyBest;
+  if (!examMap) {
+    return [];
+  }
+  return Object.values(examMap).sort((a, b) => a.date.localeCompare(b.date));
 }

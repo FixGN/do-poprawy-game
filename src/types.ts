@@ -6,6 +6,7 @@ export interface CodexRule {
   id: string;
   title: string;
   formula: string;
+  details?: string[];
   wrong: string;
   correct: string;
   trap: string;
@@ -80,9 +81,20 @@ export interface DayStats {
   shiftsCompleted: number;
 }
 
+export interface DailyExamRecord {
+  /** Local calendar date YYYY-MM-DD */
+  date: string;
+  bestScore: number;
+  bestAccuracy: number;
+  bestWorkDay: number;
+  attempts: number;
+  achievedAt: number;
+}
+
 export interface PackProgress {
   docs: Record<string, DocProgress>;
   days: Record<number, DayStats>;
+  examDailyBest?: Record<string, DailyExamRecord>;
 }
 
 export interface ProgressState {

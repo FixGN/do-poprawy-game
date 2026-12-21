@@ -204,14 +204,6 @@ button {
   color: #ffb4b4;
 }
 
-.penalty-tag {
-  font-size: 11px;
-  padding: 1px 5px;
-  border-radius: 2px;
-  background: #6c2020;
-  color: #ffe3e3;
-}
-
 /* Main Content */
 .main-area {
   flex: 1;
@@ -919,6 +911,18 @@ button {
   line-height: 1.4;
 }
 
+.rule-details {
+  margin: 2px 0;
+  padding-left: 18px;
+  font-family: var(--sans);
+  font-size: 13px;
+  line-height: 1.45;
+  color: var(--ink);
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
 .rule-pair {
   font-family: var(--sans);
   font-size: 13px;
@@ -979,6 +983,111 @@ button {
   display: flex;
   flex-wrap: wrap;
   gap: 10px;
+}
+
+/* Egzamin Daily Leaderboard & SVG Chart */
+.record-badge {
+  padding: 7px 11px;
+  background: var(--green-bg);
+  border: 1px solid var(--green);
+  color: var(--green);
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.leaderboard-card {
+  background: var(--paper);
+  color: var(--ink);
+  border: 2px solid var(--paper-border);
+  padding: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  box-shadow: 0 3px 0 rgba(0, 0, 0, 0.25);
+}
+
+.leaderboard-head {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  border-bottom: 1px dashed var(--paper-border);
+  padding-bottom: 8px;
+}
+
+.leaderboard-title {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 14px;
+  font-weight: 700;
+  text-transform: uppercase;
+}
+
+.leaderboard-sub {
+  font-size: 12px;
+  color: var(--ink-muted);
+}
+
+.leaderboard-empty {
+  margin: 0;
+  font-family: var(--sans);
+  font-size: 13px;
+  color: var(--ink-muted);
+}
+
+.exam-chart-wrap {
+  width: 100%;
+  background: var(--paper-alt);
+  border: 1px solid var(--paper-border);
+  padding: 8px;
+}
+
+.exam-chart-svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  font-family: var(--mono);
+}
+
+.leaderboard-list {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.leaderboard-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px 12px;
+  padding: 7px 10px;
+  background: var(--paper-alt);
+  border: 1px solid var(--paper-border);
+  font-size: 13px;
+}
+
+.leaderboard-rank {
+  font-weight: 800;
+  color: var(--red);
+}
+
+.leaderboard-date {
+  font-weight: 700;
+}
+
+.leaderboard-meta {
+  font-family: var(--sans);
+  font-size: 12px;
+  color: var(--ink-muted);
+  margin-right: auto;
+}
+
+.leaderboard-score {
+  font-size: 14px;
+  color: var(--green);
 }
 
 /* Modal (Import / Export JSON) */

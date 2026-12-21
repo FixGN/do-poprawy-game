@@ -143,6 +143,14 @@ export function validatePack(
       ) {
         return { ok: false, error: `Правило § ${rule.id}: заполнены не все поля.` };
       }
+      if (rule.details !== undefined) {
+        if (!Array.isArray(rule.details) || !rule.details.every((d) => isNonEmptyString(d))) {
+          return {
+            ok: false,
+            error: `Правило § ${rule.id}: поле details должно быть массивом непустых строк.`
+          };
+        }
+      }
       if (seenRuleIds.has(rule.id)) {
         return { ok: false, error: `Дублирующийся ID правила: ${rule.id}.` };
       }

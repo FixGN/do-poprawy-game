@@ -5,7 +5,9 @@ import {
   applyEvaluationToProgress,
   applyVengefulRequeue,
   buildShiftQueue,
-  evaluateDocument
+  evaluateDocument,
+  getDailyExamRecords,
+  recordExamResult
 } from '../src/engine.ts';
 
 const packPath = path.resolve('public/packs/b2-pack-1.json');
@@ -26,6 +28,7 @@ for (let i = 0; i < pack.days.length; i++) {
 
   for (const r of day.rules) {
     assert.ok(!seenRuleIds.has(r.id), `Duplicate ruleId ${r.id}`);
+    assert.ok(Array.isArray(r.details) && r.details.length >= 2, `Rule § ${r.id} must have at least 2 details`);
     seenRuleIds.add(r.id);
     availableRuleIds.add(r.id);
   }
@@ -99,7 +102,9 @@ assert.ok(missedRes.stampError, 'd1-01 should have stampError when do_poprawy wi
 
 const fixedSelections = { t1: 'częstsze', t2: 'łagodniejsze' };
 assert.equal(evaluateDocument(errDoc, fixedSelections, 'do_poprawy').passed, true, 'Fixed doc passes on do_poprawy');
-assert.equal(evaluateDocument(errDoc, fixedSelections, 'zatwierdzono').passed, true, 'Fixed doc passes on zatwierdzono');
+const strictFailRes = evaluateDocument(errDoc, fixedSelections, 'zatwierdzono');
+assert.equal(strictFailRes.passed, false, 'Fixed erroneous doc must fail on zatwierdzono (strict mode)');
+assert.ok(strictFailRes.stampError, 'Strict mode must return stampError when zatwierdzono used on erroneous doc');
 
 // 4. SRS vengeful tracking (2 consecutive clean passes to clear)
 const pErr = applyEvaluationToProgress(progress, pack.id, 'd1-01', false, 1000);
@@ -116,5 +121,26 @@ assert.equal(pClean1.consecutiveClean, 1);
 const pClean2 = applyEvaluationToProgress(progress, pack.id, 'd1-01', true, 3000);
 assert.equal(pClean2.needsReview, false, 'Cleared needsReview after 2 consecutive clean passes');
 assert.equal(pClean2.consecutiveClean, 2);
+
+// 5. Daily Egzamin leaderboard (best score per calendar day)
+const day1Noon = new Date(2026, 11, 21, 12, 0, 0).getTime();
+const day1Evening = new Date(2026, 11, 21, 18, 0, 0).getTime();
+const day1Night = new Date(2026, 11, 21, 21, 0, 0).getTime();
+const day2Noon = new Date(2026, 11, 22, 12, 0, 0).getTime();
+
+const r1 = recordExamResult(progress, pack.id, 400, 67, 1, day1Noon);
+assert.equal(r1.isNewDailyBest, true);
+const r2 = recordExamResult(progress, pack.id, 720, 100, 2, day1Evening);
+assert.equal(r2.isNewDailyBest, true);
+const r3 = recordExamResult(progress, pack.id, 550, 83, 3, day1Night);
+assert.equal(r3.isNewDailyBest, false);
+
+recordExamResult(progress, pack.id, 610, 88, 4, day2Noon);
+
+const dailyRecords = getDailyExamRecords(progress, pack.id);
+assert.equal(dailyRecords.length, 2, 'Should have 2 daily records across 2 calendar days');
+assert.equal(dailyRecords[0].bestScore, 720, 'Day 1 bestScore must remain 720');
+assert.equal(dailyRecords[0].attempts, 3, 'Day 1 attempts must be 3');
+assert.equal(dailyRecords[1].bestScore, 610, 'Day 2 bestScore must be 610');
 
 console.log('ALL PACK & ENGINE VALIDATIONS PASSED (7 days, 21 rules, 42 docs)');
